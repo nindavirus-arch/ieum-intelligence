@@ -344,6 +344,60 @@ select.select:disabled{opacity:.45;cursor:default}
 .manual-url input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
 @media (max-width:860px){.menu-card.wide{grid-column:auto}.nav .lock{margin-left:2px}}
 
+/* 통합 홈 · 보기 기준(역할) + 공통 통계 탭 + 파트별 처리 현황 */
+.role-bar{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;padding:16px 20px;margin-bottom:14px}
+.role-bar .rb-text{min-width:230px;flex:1}
+.role-bar .rb-label{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.03em}
+.role-bar .rb-desc{font-size:13.5px;font-weight:700;margin-top:3px;line-height:1.5}
+.role-bar .rb-note{font-size:12px;color:var(--faint);margin-top:2px;line-height:1.5}
+.role-seg{flex-wrap:wrap}
+.role-seg button{padding:7px 15px;font-size:13px;white-space:nowrap}
+.stats-card .chip,#taskScopeChip{white-space:nowrap}
+.stats-card{margin-bottom:14px}
+.stats-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.stats-tabs button{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 15px;font-size:14px;font-weight:800;color:var(--sub);transition:border-color .15s,background .15s,color .15s;text-align:left}
+.stats-tabs button:hover{border-color:#B9C4EC;color:var(--ink)}
+.stats-tabs button .cnt{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--amber-soft);color:var(--amber);white-space:nowrap}
+.stats-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 18px -10px rgba(42,71,191,.8)}
+.stats-tabs button.on .cnt{background:rgba(255,255,255,.2);color:#fff}
+.stat-panel[hidden]{display:none}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat-item{background:var(--blue-softer);border:1px solid var(--line2);border-radius:13px;padding:15px 16px}
+.stat-item .lb{font-size:12px;font-weight:700;color:var(--sub)}
+.stat-item .vl{font-size:25px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.stat-item .vl small{font-size:13.5px;font-weight:700;color:var(--sub)}
+.stat-item .src{font-size:11.5px;color:var(--faint);margin-top:4px;line-height:1.5}
+.todo-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 11px}
+.todo-head h3{font-size:13.5px;font-weight:800}
+.todo-head .sum{font-size:12px;font-weight:700;color:var(--sub)}
+.todo-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.todo-item{border:1px solid var(--line2);border-radius:13px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;background:#fff}
+.todo-item .tt{font-size:13.5px;font-weight:800;line-height:1.45}
+.todo-item .ts{font-size:12px;color:var(--sub);line-height:1.55}
+.todo-item .foot{margin-top:auto;padding-top:9px;display:flex;align-items:center;gap:8px}
+.todo-item .foot .link-btn{margin-left:auto}
+.home-sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.home-sec-head h2{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.home-sec-head .note{font-size:12.5px;color:var(--sub)}
+.menu-card.dim{opacity:.42}
+.menu-card.mine{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.part-group{margin-top:16px}
+.part-group:first-of-type{margin-top:2px}
+.part-group[hidden]{display:none}
+.part-head{display:flex;align-items:center;gap:8px;padding-bottom:4px}
+.part-head .dot{width:9px;height:9px;border-radius:3px;flex:0 0 9px}
+.part-head .pn{font-size:13px;font-weight:800}
+.part-head .po{font-size:11.5px;color:var(--faint);font-weight:600}
+.part-head .pc{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--sub);background:var(--bg);border:1px solid var(--line2);border-radius:999px;padding:2px 8px}
+@media (max-width:860px){
+  .stats-tabs{grid-template-columns:repeat(2,1fr)}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .todo-list{grid-template-columns:1fr}
+  .role-bar{padding:15px 16px}
+  .role-seg{width:100%}
+  .role-seg button{flex:1;padding:7px 2px;font-size:12.5px}
+}
+
 @media (max-width:1080px){
   .kpi-grid.c5{grid-template-columns:repeat(3,1fr)}
   .grid-main,.chat-layout,.review-layout{grid-template-columns:1fr}
@@ -439,8 +493,8 @@ select.select:disabled{opacity:.45;cursor:default}
     </nav>
     <div class="side-foot">
       <div class="user-chip">
-        <div class="avatar">박</div>
-        <div><div class="nm">박주황 팀장</div><div class="rl">마케팅 · 전체 관리자</div></div>
+        <div class="avatar" id="viewerAvatar">박</div>
+        <div><div class="nm" id="viewerName">박주황 팀장</div><div class="rl" id="viewerRole">총괄운영자 · 전 파트 조회</div></div>
       </div>
       <div class="mock-note">화면 목업입니다. 표시된 수치는 기획안의 예시 값이며 실제 데이터와 연결되어 있지 않습니다.</div>
     </div>
@@ -464,24 +518,107 @@ select.select:disabled{opacity:.45;cursor:default}
 <section class="page on" id="page-home">
   <div class="page-head">
     <div>
-      <h1>오늘의 처리 현황</h1>
-      <p class="desc">마지막 갱신 09:10 · 예시 수치입니다. 홈은 요약과 진입을 담당하고, 각 파트는 담당자가 자기 화면에서 운영합니다.</p>
+      <h1>통합 홈</h1>
+      <p class="desc">공통 통계 지표는 로그인한 누구나 탭으로 확인하고, 오늘의 처리 현황은 로그인한 파트 기준으로 표시됩니다. 마지막 갱신 09:10 · 예시 수치</p>
     </div>
     <div class="actions">
       <button class="btn btn-ghost" data-toast="실제 구축 시 광고 API·관리시스템 API를 다시 읽어 갱신 시각과 실패 여부를 표시합니다."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>새로고침</button>
-      <button class="btn btn-primary" data-goto="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>마케팅 AI에게 질문</button>
     </div>
   </div>
 
-  <div class="kpi-grid">
-    <div class="kpi"><div class="lb">오늘 광고비</div><div class="vl num">82<small>만 원</small></div><div class="src">광고 API · 예시</div></div>
-    <div class="kpi green"><div class="lb">유효 DB</div><div class="vl num">31<small>건</small></div><div class="src">관리시스템 API · 예시</div></div>
-    <div class="kpi amber"><div class="lb">검수 대기</div><div class="vl num"><span id="homeReviewCount">8</span><small>건</small></div><div class="src">콘텐츠 검수함</div></div>
-    <div class="kpi violet"><div class="lb">정산 확인</div><div class="vl num">4<small>건</small></div><div class="src">영업정산 연결</div></div>
+  <!-- 보기 기준: 실제 구축 시 로그인 계정의 파트로 자동 적용, 목업에서는 전환해 확인 -->
+  <div class="card role-bar">
+    <div class="rb-text">
+      <div class="rb-label">보기 기준 · 로그인 파트</div>
+      <p class="rb-desc" id="roleDesc">총괄운영자는 전 파트 처리 현황을 모두 봅니다.</p>
+      <p class="rb-note">목업에서는 아래 버튼으로 담당자별 화면을 전환해 확인합니다. 실제 구축 시 로그인 계정의 파트(총괄운영자·마케팅·영업·시공·제작)로 자동 적용됩니다.</p>
+    </div>
+    <div class="seg role-seg" id="roleSeg" role="group" aria-label="보기 기준 선택">
+      <button data-role="all" class="on" aria-pressed="true">총괄운영자</button>
+      <button data-role="marketing" aria-pressed="false">마케팅</button>
+      <button data-role="sales" aria-pressed="false">영업</button>
+      <button data-role="construction" aria-pressed="false">시공</button>
+      <button data-role="manufacturing" aria-pressed="false">제작</button>
+    </div>
+  </div>
+
+  <!-- 공통 통계 지표: 파트와 관계없이 전 탭 조회 가능 -->
+  <div class="card card-pad stats-card">
+    <div class="card-head">
+      <div><h2>공통 통계 지표</h2><p class="sub">로그인 파트와 관계없이 누구나 보는 지표입니다. 탭을 눌러 파트별 핵심 수치와 처리해야 할 것을 확인합니다.</p></div>
+      <div class="right"><span class="chip">예시 수치 · 09:10 갱신</span></div>
+    </div>
+    <div class="stats-tabs" id="statsTabs" role="tablist" aria-label="공통 통계 지표 파트 탭">
+      <button role="tab" data-stat-tab="marketing" class="on" aria-selected="true">마케팅<span class="cnt">처리 10건</span></button>
+      <button role="tab" data-stat-tab="sales" aria-selected="false">영업<span class="cnt">처리 9건</span></button>
+      <button role="tab" data-stat-tab="construction" aria-selected="false">시공정산<span class="cnt">처리 6건</span></button>
+      <button role="tab" data-stat-tab="manufacturing" aria-selected="false">제작정산<span class="cnt">처리 8건</span></button>
+    </div>
+
+    <div class="stat-panel" data-stat-panel="marketing" role="tabpanel">
+      <div class="stat-grid">
+        <div class="stat-item"><div class="lb">오늘 광고비</div><div class="vl num">82<small>만 원</small></div><div class="src">광고 API · 예시</div></div>
+        <div class="stat-item"><div class="lb">유효 DB</div><div class="vl num">31<small>건</small></div><div class="src">관리시스템 API · 중복 제외</div></div>
+        <div class="stat-item"><div class="lb">배정률 (최근 7일)</div><div class="vl num">75.2<small>%</small></div><div class="src">직전 기간 대비 <span class="delta down num">-2.1%p</span></div></div>
+        <div class="stat-item"><div class="lb">콘텐츠 검수 대기</div><div class="vl num"><span id="homeReviewCount">8</span><small>건</small></div><div class="src">콘텐츠 검수함 · 검수대기 상태</div></div>
+      </div>
+      <div class="todo-head"><h3>마케팅 · 처리해야 할 것</h3><span class="sum">총 10건 · 담당 박주황 팀장 · 이준호 팀장</span></div>
+      <div class="todo-list">
+        <div class="todo-item"><div class="tt">메타 배정률 하락 원인 점검</div><div class="ts">중복·연락불가 16건 (예시) · 소재별 배정률 확인</div><div class="foot"><span class="st fail">우선</span><button class="link-btn" data-goto="chat">AI 대화 →</button></div></div>
+        <div class="todo-item"><div class="tt">AI 자동화 초안 검수 <span class="num" data-review-count>8</span>건</div><div class="ts">공홈·지점사이트·블로그·유튜브 초안 검수 후 발행</div><div class="foot"><span class="st wait">검수 대기</span><button class="link-btn" data-goto="content">검수함 →</button></div></div>
+        <div class="todo-item"><div class="tt">소재별 CPL·배정률 확인</div><div class="ts">프로모션 소재와 메인 소재 구분 태깅 점검</div><div class="foot"><span class="st info">점검</span><button class="link-btn" data-goto="marketing">성과 보기 →</button></div></div>
+      </div>
+    </div>
+
+    <div class="stat-panel" data-stat-panel="sales" role="tabpanel" hidden>
+      <div class="stat-grid">
+        <div class="stat-item"><div class="lb">영업정산 확인 대기</div><div class="vl num">4<small>건</small></div><div class="src">기존 영업정산 화면에서 확인</div></div>
+        <div class="stat-item"><div class="lb">정산 확정</div><div class="vl num">12<small>건</small></div><div class="src">이번 정산 주기 · 예시</div></div>
+        <div class="stat-item"><div class="lb">지급 완료</div><div class="vl num">8<small>건</small></div><div class="src">이번 정산 주기 · 예시</div></div>
+        <div class="stat-item"><div class="lb">오늘 계약금 입금</div><div class="vl num">2<small>건</small></div><div class="src">상담 건 연결 대조 필요</div></div>
+      </div>
+      <div class="todo-head"><h3>영업 · 처리해야 할 것</h3><span class="sum">총 9건 · 담당 김찬우 과장</span></div>
+      <div class="todo-list">
+        <div class="todo-item"><div class="tt">영업정산 확인·확정 4건</div><div class="ts">기존 화면에서 내역 확인 후 확정 처리</div><div class="foot"><span class="st wait">확인 대기</span><button class="link-btn" data-goto="sales">열기 →</button></div></div>
+        <div class="todo-item"><div class="tt">계약금 입금 내역 대조 2건</div><div class="ts">오늘 입금분을 상담·계약 건과 연결 확인</div><div class="foot"><span class="st info">대조</span><button class="link-btn" data-goto="sales">열기 →</button></div></div>
+        <div class="todo-item"><div class="tt">미배정 상담 팔로업 3건</div><div class="ts">배정 후 연락 결과가 입력되지 않은 상담</div><div class="foot"><span class="st fail">우선</span><button class="link-btn" data-goto="sales">열기 →</button></div></div>
+      </div>
+    </div>
+
+    <div class="stat-panel" data-stat-panel="construction" role="tabpanel" hidden>
+      <div class="stat-grid">
+        <div class="stat-item"><div class="lb">정산서 확정 대기</div><div class="vl num">3<small>건</small></div><div class="src">시공팀별 정산서 · 예시</div></div>
+        <div class="stat-item"><div class="lb">이번 주 시공 완료</div><div class="vl num">11<small>건</small></div><div class="src">현장 기준 · 예시</div></div>
+        <div class="stat-item"><div class="lb">장비대 확인</div><div class="vl num">2<small>건</small></div><div class="src">장비 비용·부담 기준 확인</div></div>
+        <div class="stat-item"><div class="lb">단가표 회신 대기</div><div class="vl num">1<small>건</small></div><div class="src">요구사항 수집 중</div></div>
+      </div>
+      <div class="todo-head"><h3>시공정산 · 처리해야 할 것</h3><span class="sum">총 6건 · 담당 김종호 대리</span></div>
+      <div class="todo-list">
+        <div class="todo-item"><div class="tt">시공팀 정산서 확정 3건</div><div class="ts">견적서 연동으로 산정된 현장별 시공비 확인</div><div class="foot"><span class="st wait">확정 대기</span><button class="link-btn" data-goto="construction">보기 →</button></div></div>
+        <div class="todo-item"><div class="tt">장비대 정산 확인 2건</div><div class="ts">장비대 양식과 부담 기준 확정 필요</div><div class="foot"><span class="st info">확인</span><button class="link-btn" data-goto="construction">보기 →</button></div></div>
+        <div class="todo-item"><div class="tt">시공 단가표·장비대 양식 회신</div><div class="ts">요구사항 수집 항목 회신 후 산정 기준 반영</div><div class="foot"><span class="st manual">수집 중</span><button class="link-btn" data-goto="construction">보기 →</button></div></div>
+      </div>
+    </div>
+
+    <div class="stat-panel" data-stat-panel="manufacturing" role="tabpanel" hidden>
+      <div class="stat-grid">
+        <div class="stat-item"><div class="lb">청구 대조 대기</div><div class="vl num">5<small>건</small></div><div class="src">이음 예상액 vs 제작사 청구액</div></div>
+        <div class="stat-item"><div class="lb">차액 검토</div><div class="vl num">1<small>건</small></div><div class="src">차액 +60,000원 · 예시</div></div>
+        <div class="stat-item"><div class="lb">업체 매입가 갱신</div><div class="vl num">2<small>곳</small></div><div class="src">동일 사양 조건 맞춰 비교</div></div>
+        <div class="stat-item"><div class="lb">정산 확정</div><div class="vl num">9<small>건</small></div><div class="src">이번 정산 주기 · 예시</div></div>
+      </div>
+      <div class="todo-head"><h3>제작정산 · 처리해야 할 것</h3><span class="sum">총 8건 · 담당 이만철 차장</span></div>
+      <div class="todo-list">
+        <div class="todo-item"><div class="tt">제작 청구 차액 검토</div><div class="ts">차액 +60,000원 (예시) · 수량·단가·추가비 확인</div><div class="foot"><span class="st fail">우선</span><button class="link-btn" data-goto="manufacturing">대조 →</button></div></div>
+        <div class="todo-item"><div class="tt">제작사 정산서 대조 5건</div><div class="ts">이음 예상액과 업체 청구액을 건별로 대조</div><div class="foot"><span class="st wait">대조 대기</span><button class="link-btn" data-goto="manufacturing">대조 →</button></div></div>
+        <div class="todo-item"><div class="tt">업체별 매입가 갱신 2곳</div><div class="ts">부가세·배송비·가공비 포함 조건 통일 후 비교</div><div class="foot"><span class="st info">갱신</span><button class="link-btn" data-goto="manufacturing">비교 →</button></div></div>
+      </div>
+    </div>
   </div>
 
   <div class="grid-main">
     <div class="stack">
+      <div class="home-sec-head"><h2>파트 바로가기</h2><span class="note" id="menuScopeNote">총괄운영자 기준 · 전 파트 메뉴 표시</span></div>
       <div class="menu-grid">
         <button class="menu-card" data-goto="marketing">
           <div class="menu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
@@ -551,32 +688,84 @@ select.select:disabled{opacity:.45;cursor:default}
 
     <div class="card card-pad">
       <div class="card-head">
-        <div><h2>오늘 확인할 업무</h2><p class="sub">담당자별로 먼저 처리할 항목</p></div>
+        <div><h2>오늘의 처리 현황</h2><p class="sub" id="taskScopeSub">총괄운영자 기준 · 전 파트 업무를 모두 표시합니다.</p></div>
+        <div class="right"><span class="chip blue" id="taskScopeChip">전 파트 · 처리 33건</span></div>
       </div>
-      <div class="task">
-        <div class="ic" style="background:var(--amber-soft);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
-        <div><div class="tt">메타 배정률 하락 원인 점검</div><div class="ts">박주황 · 중복·연락불가 16건 (예시)</div></div>
-        <div class="right"><button class="link-btn" data-goto="chat">AI 대화 →</button></div>
+
+      <div class="part-group" data-part-group="marketing">
+        <div class="part-head"><span class="dot" style="background:var(--blue)"></span><span class="pn">마케팅</span><span class="po">박주황 팀장 · 이준호 팀장</span><span class="pc">처리 10건</span></div>
+        <div class="task">
+          <div class="ic" style="background:var(--amber-soft);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+          <div><div class="tt">메타 배정률 하락 원인 점검</div><div class="ts">중복·연락불가 16건 (예시)</div></div>
+          <div class="right"><button class="link-btn" data-goto="chat">AI 대화 →</button></div>
+        </div>
+        <div class="task">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+          <div><div class="tt">AI 자동화 초안 검수 대기</div><div class="ts">검수대기 <span class="num" data-review-count>8</span>건 · 오늘 발행분 우선 검수</div></div>
+          <div class="right"><button class="link-btn" data-goto="content">검수함 →</button></div>
+        </div>
+        <div class="task">
+          <div class="ic" style="background:var(--blue-soft);color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+          <div><div class="tt">소재별 CPL·배정률 확인</div><div class="ts">프로모션·메인 소재 구분 태깅 점검</div></div>
+          <div class="right"><button class="link-btn" data-goto="marketing">성과 →</button></div>
+        </div>
       </div>
-      <div class="task">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
-        <div><div class="tt">블로그 자동화 초안 검수 대기</div><div class="ts">콘텐츠 AI 대화에서 생성 · 검수대기 상태로 검수함에 적재됨</div></div>
-        <div class="right"><button class="link-btn" data-goto="content">검수함 →</button></div>
+
+      <div class="part-group" data-part-group="sales">
+        <div class="part-head"><span class="dot" style="background:var(--violet)"></span><span class="pn">영업</span><span class="po">김찬우 과장</span><span class="pc">처리 9건</span></div>
+        <div class="task">
+          <div class="ic" style="background:var(--violet-soft);color:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+          <div><div class="tt">영업정산 확인 대기 4건</div><div class="ts">기존 화면에서 내역 확인 후 확정</div></div>
+          <div class="right"><button class="link-btn" data-goto="sales">열기 →</button></div>
+        </div>
+        <div class="task">
+          <div class="ic" style="background:var(--violet-soft);color:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div><div class="tt">계약금 입금 내역 대조 2건</div><div class="ts">오늘 입금분을 상담·계약 건과 연결 확인</div></div>
+          <div class="right"><button class="link-btn" data-goto="sales">열기 →</button></div>
+        </div>
+        <div class="task">
+          <div class="ic" style="background:var(--amber-soft);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><div class="tt">미배정 상담 팔로업 3건</div><div class="ts">배정 후 연락 결과 미입력 상담</div></div>
+          <div class="right"><button class="link-btn" data-goto="sales">열기 →</button></div>
+        </div>
       </div>
-      <div class="task">
-        <div class="ic" style="background:var(--violet-soft);color:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
-        <div><div class="tt">영업정산 확인 대기 4건</div><div class="ts">김찬우 과장 · 기존 화면에서 확인</div></div>
-        <div class="right"><button class="link-btn" data-goto="sales">열기 →</button></div>
+
+      <div class="part-group" data-part-group="construction">
+        <div class="part-head"><span class="dot" style="background:#F0A92E"></span><span class="pn">시공</span><span class="po">김종호 대리</span><span class="pc">처리 6건</span></div>
+        <div class="task">
+          <div class="ic" style="background:var(--amber-soft);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div>
+          <div><div class="tt">시공팀 정산서 확정 대기 3건</div><div class="ts">현장별 시공비 산정 결과 확인</div></div>
+          <div class="right"><button class="link-btn" data-goto="construction">보기 →</button></div>
+        </div>
+        <div class="task">
+          <div class="ic" style="background:var(--amber-soft);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+          <div><div class="tt">장비대 정산 확인 2건</div><div class="ts">장비 비용·부담 기준 확정 필요</div></div>
+          <div class="right"><button class="link-btn" data-goto="construction">보기 →</button></div>
+        </div>
+        <div class="task">
+          <div class="ic" style="background:var(--green-soft);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div><div class="tt">시공 단가표·장비대 양식 회신</div><div class="ts">요구사항 수집 중</div></div>
+          <div class="right"><button class="link-btn" data-goto="construction">보기 →</button></div>
+        </div>
       </div>
-      <div class="task">
-        <div class="ic" style="background:var(--red-soft);color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V9l5 3V9l5 3V4h6v16"/></svg></div>
-        <div><div class="tt">제작 청구 차액 검토</div><div class="ts">이만철 차장 · 차액 +60,000원 (예시)</div></div>
-        <div class="right"><button class="link-btn" data-goto="manufacturing">대조 →</button></div>
-      </div>
-      <div class="task">
-        <div class="ic" style="background:var(--green-soft);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <div><div class="tt">시공 단가표·장비대 양식 회신</div><div class="ts">김종호 대리 · 요구사항 수집 중</div></div>
-        <div class="right"><button class="link-btn" data-goto="construction">보기 →</button></div>
+
+      <div class="part-group" data-part-group="manufacturing">
+        <div class="part-head"><span class="dot" style="background:var(--green)"></span><span class="pn">제작</span><span class="po">이만철 차장</span><span class="pc">처리 8건</span></div>
+        <div class="task">
+          <div class="ic" style="background:var(--red-soft);color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V9l5 3V9l5 3V4h6v16"/></svg></div>
+          <div><div class="tt">제작 청구 차액 검토</div><div class="ts">차액 +60,000원 (예시)</div></div>
+          <div class="right"><button class="link-btn" data-goto="manufacturing">대조 →</button></div>
+        </div>
+        <div class="task">
+          <div class="ic" style="background:var(--green-soft);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div>
+          <div><div class="tt">제작사 정산서 대조 5건</div><div class="ts">이음 예상액 vs 업체 청구액</div></div>
+          <div class="right"><button class="link-btn" data-goto="manufacturing">대조 →</button></div>
+        </div>
+        <div class="task">
+          <div class="ic" style="background:var(--green-soft);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+          <div><div class="tt">업체별 매입가 갱신 2곳</div><div class="ts">동일 사양 조건 맞춰 비교</div></div>
+          <div class="right"><button class="link-btn" data-goto="manufacturing">비교 →</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -584,10 +773,10 @@ select.select:disabled{opacity:.45;cursor:default}
   <details class="memo">
     <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>화면 구성 메모 · 통합 홈<span class="tag">기획 메모</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="memo-body">
-      <div><h4>목적</h4><ul><li>팀마다 흩어진 업무의 진입점을 한 화면으로 모음</li><li>오늘 처리할 업무와 담당자를 한눈에 확인</li></ul></div>
-      <div><h4>주요 컴포넌트</h4><ul><li>오늘의 처리 현황 KPI 4종 (광고비·유효 DB·검수 대기·정산 확인)</li><li>파트별 메뉴 카드 + 담당자·상태 칩</li><li>오늘 확인할 업무 큐 (담당자별 우선 항목)</li></ul></div>
-      <div><h4>데이터 출처</h4><ul><li>광고비: 광고 API / 유효 DB: 관리시스템 API</li><li>검수 대기: 콘텐츠 검수함 / 정산 확인: 영업정산 연결 상태</li><li>갱신 시각과 동기화 실패 여부 표시</li></ul></div>
-      <div><h4>검수 포인트</h4><ul><li>메뉴별 책임자와 운영 상태가 함께 표시되는가</li><li>영업정산은 기존 사이트로 이동하고 권한은 기존 화면에서 검증</li><li>역할별 데이터 접근 범위 적용 여부</li><li>콘텐츠 AI 대화는 박주황·이준호 팀장 계정에만 메뉴 노출</li></ul></div>
+      <div><h4>목적</h4><ul><li>팀마다 흩어진 업무의 진입점을 한 화면으로 모음</li><li>공통 통계는 누구나 보고, 처리 현황은 로그인 파트 기준으로 표시</li></ul></div>
+      <div><h4>주요 컴포넌트</h4><ul><li>보기 기준 전환 (총괄운영자·마케팅·영업·시공·제작) — 목업 데모용</li><li>공통 통계 지표 탭 4종 (마케팅·영업·시공정산·제작정산): 핵심 수치 + 처리해야 할 것</li><li>오늘의 처리 현황: 파트별 그룹, 담당자는 자기 파트만 표시</li><li>파트 바로가기 메뉴 카드 + 담당자·상태 칩</li></ul></div>
+      <div><h4>권한 규칙</h4><ul><li>총괄운영자(박주황 팀장): 전 파트 처리 현황 모두 조회</li><li>각 담당자: 자기 파트 처리 현황만 조회 (영업은 영업, 시공은 시공, 제작은 제작, 마케팅은 마케팅)</li><li>공통 통계 지표는 파트와 관계없이 전 탭 조회 가능, 담당자 로그인 시 자기 파트 탭이 기본 선택</li><li>실제 구축 시 보기 기준은 로그인 계정의 파트로 자동 적용하고, 전환 버튼은 제거</li></ul></div>
+      <div><h4>데이터 출처 · 검수 포인트</h4><ul><li>광고비: 광고 API / 유효 DB: 관리시스템 API / 검수 대기: 콘텐츠 검수함</li><li>정산 지표: 영업·시공·제작 정산 화면의 확정·대기 상태</li><li>갱신 시각과 동기화 실패 여부 표시</li><li>영업정산은 기존 사이트로 이동하고 권한은 기존 화면에서 검증</li><li>콘텐츠 AI 대화는 박주황·이준호 팀장 계정에만 메뉴 노출</li></ul></div>
     </div>
   </details>
 </section>
@@ -1370,7 +1559,7 @@ select.select:disabled{opacity:.45;cursor:default}
     el.addEventListener("click", function(){ toast(el.dataset.toast); });
   });
   document.getElementById("bellBtn").addEventListener("click", function(){
-    toast("알림 예시 · 메타 배정률 점검, 공홈 검수 대기, 제작 차액 검토가 오늘 확인할 업무에 올라와 있습니다.");
+    toast("알림 예시 · 메타 배정률 점검, 공홈 검수 대기, 제작 차액 검토가 오늘의 처리 현황에 올라와 있습니다.");
   });
   var start = (location.hash || "").replace("#","");
   if(PAGES[start]) goto(start);
@@ -1382,6 +1571,76 @@ select.select:disabled{opacity:.45;cursor:default}
       seg.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
       b.classList.add("on");
       if(b.textContent !== "최근 7일") toast("목업에서는 ‘최근 7일’ 예시 수치만 표시합니다. 실제 구축 시 기간별로 재집계됩니다.");
+    });
+  });
+
+  /* ---------- 통합 홈: 공통 통계 탭 + 보기 기준(로그인 파트) ---------- */
+  function selectStatTab(part){
+    document.querySelectorAll("[data-stat-tab]").forEach(function(b){
+      var on = b.dataset.statTab === part;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll("[data-stat-panel]").forEach(function(p){
+      p.hidden = p.dataset.statPanel !== part;
+    });
+  }
+  document.querySelectorAll("[data-stat-tab]").forEach(function(b){
+    b.addEventListener("click", function(){ selectStatTab(b.dataset.statTab); });
+  });
+
+  var ROLES = {
+    all:           { name:"박주황 팀장", role:"총괄운영자 · 전 파트 조회", avatar:"박",
+                     desc:"총괄운영자는 전 파트 처리 현황을 모두 봅니다.",
+                     taskSub:"총괄운영자 기준 · 전 파트 업무를 모두 표시합니다.", chip:"전 파트 · 처리 33건",
+                     menuNote:"총괄운영자 기준 · 전 파트 메뉴 표시" },
+    marketing:     { name:"이준호 팀장", role:"마케팅 담당 · 마케팅만 조회", avatar:"이",
+                     desc:"마케팅 담당자는 마케팅 처리 현황만 봅니다. 공통 통계는 전 파트 탭을 볼 수 있습니다.",
+                     taskSub:"마케팅 담당 기준 · 마케팅 업무만 표시합니다.", chip:"마케팅 · 처리 10건",
+                     menuNote:"마케팅 담당 기준 · 자기 파트 메뉴 강조" },
+    sales:         { name:"김찬우 과장", role:"영업 담당 · 영업만 조회", avatar:"김",
+                     desc:"영업 담당자는 영업 처리 현황만 봅니다. 공통 통계는 전 파트 탭을 볼 수 있습니다.",
+                     taskSub:"영업 담당 기준 · 영업 업무만 표시합니다.", chip:"영업 · 처리 9건",
+                     menuNote:"영업 담당 기준 · 자기 파트 메뉴 강조" },
+    construction:  { name:"김종호 대리", role:"시공 담당 · 시공만 조회", avatar:"김",
+                     desc:"시공 담당자는 시공 처리 현황만 봅니다. 공통 통계는 전 파트 탭을 볼 수 있습니다.",
+                     taskSub:"시공 담당 기준 · 시공 업무만 표시합니다.", chip:"시공 · 처리 6건",
+                     menuNote:"시공 담당 기준 · 자기 파트 메뉴 강조" },
+    manufacturing: { name:"이만철 차장", role:"제작 담당 · 제작만 조회", avatar:"이",
+                     desc:"제작 담당자는 제작 처리 현황만 봅니다. 공통 통계는 전 파트 탭을 볼 수 있습니다.",
+                     taskSub:"제작 담당 기준 · 제작 업무만 표시합니다.", chip:"제작 · 처리 8건",
+                     menuNote:"제작 담당 기준 · 자기 파트 메뉴 강조" }
+  };
+  var MENU_PART = { marketing:"marketing", content:"marketing", chat:"marketing", "content-chat":"marketing",
+                    sales:"sales", construction:"construction", manufacturing:"manufacturing" };
+  function applyRole(role){
+    var r = ROLES[role] || ROLES.all;
+    document.querySelectorAll("#roleSeg button").forEach(function(b){
+      var on = b.dataset.role === role;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.getElementById("roleDesc").textContent = r.desc;
+    document.getElementById("viewerName").textContent = r.name;
+    document.getElementById("viewerRole").textContent = r.role;
+    document.getElementById("viewerAvatar").textContent = r.avatar;
+    document.getElementById("taskScopeSub").textContent = r.taskSub;
+    document.getElementById("taskScopeChip").textContent = r.chip;
+    document.getElementById("menuScopeNote").textContent = r.menuNote;
+    document.querySelectorAll("[data-part-group]").forEach(function(g){
+      g.hidden = role !== "all" && g.dataset.partGroup !== role;
+    });
+    document.querySelectorAll(".menu-card").forEach(function(c){
+      var part = MENU_PART[c.dataset.goto];
+      c.classList.toggle("mine", role !== "all" && part === role);
+      c.classList.toggle("dim", role !== "all" && part !== role);
+    });
+    if(role !== "all") selectStatTab(role);
+  }
+  document.querySelectorAll("#roleSeg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      applyRole(b.dataset.role);
+      toast(b.textContent + " 기준으로 전환했습니다. " + ROLES[b.dataset.role].taskSub);
     });
   });
 
