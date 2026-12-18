@@ -8,8 +8,15 @@
     chat: "marketing-chat",
     "content-chat": "content-chat",
     content: "review",
+    "sales-overview": "sales-overview",
+    "sales-consulting": "sales-consulting",
+    "sales-project": "sales-project",
     sales: "sales",
+    "construction-schedule": "construction-schedule",
+    "construction-as": "construction-as",
     construction: "construction",
+    "manufacturing-order": "manufacturing-order",
+    "manufacturing-master": "manufacturing-master",
     manufacturing: "manufacturing"
   };
   var memos = {};
