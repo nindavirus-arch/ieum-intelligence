@@ -1,0 +1,1 @@
+{"description":"이음 통합 AI 인텔리전스 UI 목업 + 회의 기록 (내부용)","engines":{"node":">=22.5.0"},"main":"server.js","name":"ieum-intelligence-app","scripts":{"start":"node server.js"},"version":"1.0.0"}
