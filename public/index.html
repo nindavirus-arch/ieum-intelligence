@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이음 통합 AI 인텔리전스 UI 목업</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --blue:#2A47BF; --blue-dark:#1E3596; --bg:#F4F6FB; --card:#fff; --line:#E3E8F2; --text:#161B26; --muted:#6B7686; --green:#0E9F6E; --amber:#D97706; --red:#DC2626; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif; background:var(--bg); color:var(--text); }
+  .layout { display:flex; min-height:100vh; }
+  aside { width:240px; background:#10182E; color:#C7D0E8; padding:20px 14px; flex-shrink:0; display:flex; flex-direction:column; gap:4px; }
+  aside .logo { background:#fff; border-radius:10px; padding:10px 12px; margin-bottom:6px; }
+  aside .logo img { width:150px; display:block; }
+  aside .portal { font-size:12px; letter-spacing:.14em; color:#8FA0C9; margin:4px 8px 16px; font-weight:700; }
+  nav button { all:unset; display:flex; align-items:center; gap:10px; width:100%; padding:11px 12px; border-radius:10px; cursor:pointer; font-size:14.5px; font-weight:600; color:#C7D0E8; box-sizing:border-box; }
+  nav button:hover { background:#1B2748; }
+  nav button.active { background:var(--blue); color:#fff; }
+  nav .badge { margin-left:auto; background:#FF5A5A; color:#fff; font-size:11px; font-weight:800; border-radius:99px; padding:1px 7px; }
+  aside .foot { margin-top:auto; font-size:12px; color:#7C8DB5; line-height:1.6; padding:8px; }
+  main { flex:1; padding:28px 32px 60px; max-width:1180px; }
+  h1 { font-size:26px; font-weight:800; letter-spacing:-.02em; }
+  .sub { color:var(--muted); margin:6px 0 22px; font-size:14.5px; }
+  .grid { display:grid; gap:14px; }
+  .g4 { grid-template-columns:repeat(4,1fr); } .g3 { grid-template-columns:repeat(3,1fr); } .g2 { grid-template-columns:repeat(2,1fr); }
+  @media (max-width:900px){ .g4,.g3,.g2{grid-template-columns:1fr 1fr} aside{width:180px} main{padding:20px 16px 50px} }
+  @media (max-width:600px){ .g4,.g3,.g2{grid-template-columns:1fr} .layout{flex-direction:column} aside{width:100%} }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+  .kpi .label { font-size:13px; color:var(--muted); font-weight:600; }
+  .kpi .value { font-size:28px; font-weight:800; margin:6px 0 2px; font-variant-numeric:tabular-nums; }
+  .kpi .src { font-size:12px; color:var(--muted); }
+  .menu-card { cursor:pointer; transition:.15s; }
+  .menu-card:hover { border-color:var(--blue); transform:translateY(-2px); }
+  .menu-card h3 { font-size:17px; margin-bottom:4px; }
+  .menu-card p { font-size:13.5px; color:var(--muted); }
+  .owner { font-size:12.5px; font-weight:700; color:var(--blue); margin-top:10px; }
+  .pill { display:inline-block; font-size:11.5px; font-weight:700; border-radius:99px; padding:2px 9px; }
+  .pill.blue{background:#E4E9FB;color:var(--blue)} .pill.green{background:#DEF7EC;color:var(--green)}
+  .pill.amber{background:#FEF3C7;color:var(--amber)} .pill.red{background:#FDE8E8;color:var(--red)}
+  .pill.gray{background:#EEF1F6;color:var(--muted)}
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12.5px; font-weight:700; }
+  td.num,th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .funnel { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; }
+  .funnel .step { flex:1; min-width:130px; background:linear-gradient(180deg,#EEF2FF,#fff); border:1px solid var(--line); border-radius:14px; padding:14px; text-align:center; }
+  .funnel .step b { font-size:24px; display:block; }
+  .funnel .arrow { align-self:center; color:var(--muted); font-weight:800; }
+  button.btn { background:var(--blue); color:#fff; border:0; border-radius:10px; padding:9px 16px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; }
+  button.btn:hover { background:var(--blue-dark); }
+  button.btn.ghost { background:#fff; color:var(--blue); border:1px solid var(--blue); }
+  button.btn.small { padding:6px 12px; font-size:13px; }
+  button.btn:disabled { opacity:.55; cursor:default; }
+  .chat { display:flex; flex-direction:column; gap:12px; }
+  .msg { max-width:78%; padding:12px 16px; border-radius:16px; font-size:14.5px; line-height:1.6; white-space:pre-wrap; }
+  .msg.user { align-self:flex-end; background:var(--blue); color:#fff; border-bottom-right-radius:4px; }
+  .msg.ai { align-self:flex-start; background:#fff; border:1px solid var(--line); border-bottom-left-radius:4px; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0; }
+  .chip { border:1px solid var(--line); background:#fff; border-radius:99px; padding:7px 14px; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; }
+  .chip:hover { border-color:var(--blue); color:var(--blue); }
+  .chat-input { display:flex; gap:8px; margin-top:14px; }
+  .chat-input input, .note-form input, textarea.memo {
+    font:inherit; font-size:14.5px; border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:#fff; width:100%;
+  }
+  .chat-input input { flex:1; }
+  .perm { display:flex; gap:10px; align-items:center; background:#FFF7E6; border:1px solid #F5D48B; border-radius:12px; padding:12px 16px; font-size:14px; margin-bottom:18px; }
+  .memo-panel { margin-top:26px; background:#fff; border:1.5px dashed #B9C6E8; border-radius:16px; padding:20px; }
+  .memo-panel h2 { font-size:17px; margin-bottom:4px; }
+  .memo-panel .hint { font-size:13px; color:var(--muted); margin-bottom:14px; }
+  textarea.memo { min-height:130px; line-height:1.65; resize:vertical; }
+  .memo-actions { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  .memo-actions input.author { width:160px; font:inherit; font-size:14px; border:1px solid var(--line); border-radius:10px; padding:9px 12px; }
+  .saved-info { font-size:12.5px; color:var(--muted); }
+  .notes { margin-top:18px; border-top:1px solid var(--line); padding-top:16px; }
+  .notes h3 { font-size:15px; margin-bottom:10px; }
+  .note { background:var(--bg); border-radius:12px; padding:12px 14px; margin-bottom:8px; font-size:14px; line-height:1.6; }
+  .note .meta { font-size:12.5px; color:var(--muted); margin-bottom:3px; display:flex; justify-content:space-between; }
+  .note .del { color:var(--red); cursor:pointer; font-weight:700; background:none; border:0; font:inherit; font-size:12.5px; }
+  .note-form { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+  .note-form .row { display:flex; gap:8px; }
+  .note-form input.author { width:160px; flex-shrink:0; }
+  #gate { position:fixed; inset:0; background:#10182E; display:none; align-items:center; justify-content:center; z-index:50; }
+  #gate .box { background:#fff; border-radius:20px; padding:36px 32px; width:min(380px,90vw); text-align:center; }
+  #gate img { width:170px; margin-bottom:10px; }
+  #gate h2 { font-size:19px; margin-bottom:6px; }
+  #gate p { color:var(--muted); font-size:14px; margin-bottom:20px; }
+  #gate input { width:100%; font:inherit; font-size:15px; border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px; text-align:center; }
+  #gate button { width:100%; padding:12px; }
+  #gate .err { color:var(--red); font-size:13.5px; min-height:20px; margin-top:8px; }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#161B26; color:#fff; padding:12px 20px; border-radius:12px; font-size:14px; font-weight:600; opacity:0; pointer-events:none; transition:.25s; z-index:60; }
+  .toast.show { opacity:1; }
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="box">
+    <img src="/logo.svg" alt="창호마스터 이음">
+    <h2>이음 통합 AI 인텔리전스</h2>
+    <p>내부 회의용 목업입니다. 비밀번호를 입력하세요.</p>
+    <input type="password" id="gate-pw" placeholder="비밀번호" autocomplete="current-password">
+    <button class="btn" id="gate-btn">입장하기</button>
+    <div class="err" id="gate-err"></div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside>
+    <div class="logo"><img src="/logo.svg" alt="창호마스터 이음"></div>
+    <div class="portal">IEUM INTELLIGENCE</div>
+    <nav id="nav"></nav>
+    <div class="foot">UI 목업 · 수치는 예시<br>메모와 회의 기록은 서버에 저장되어 접속자 전원이 같은 내용을 봅니다.</div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
