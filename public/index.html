@@ -1,120 +1,1792 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
 <title>이음 통합 AI 인텔리전스 UI 목업</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-  :root { --blue:#2A47BF; --blue-dark:#1E3596; --bg:#F4F6FB; --card:#fff; --line:#E3E8F2; --text:#161B26; --muted:#6B7686; --green:#0E9F6E; --amber:#D97706; --red:#DC2626; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif; background:var(--bg); color:var(--text); }
-  .layout { display:flex; min-height:100vh; }
-  aside { width:240px; background:#10182E; color:#C7D0E8; padding:20px 14px; flex-shrink:0; display:flex; flex-direction:column; gap:4px; }
-  aside .logo { background:#fff; border-radius:10px; padding:10px 12px; margin-bottom:6px; }
-  aside .logo img { width:150px; display:block; }
-  aside .portal { font-size:12px; letter-spacing:.14em; color:#8FA0C9; margin:4px 8px 16px; font-weight:700; }
-  nav button { all:unset; display:flex; align-items:center; gap:10px; width:100%; padding:11px 12px; border-radius:10px; cursor:pointer; font-size:14.5px; font-weight:600; color:#C7D0E8; box-sizing:border-box; }
-  nav button:hover { background:#1B2748; }
-  nav button.active { background:var(--blue); color:#fff; }
-  nav .badge { margin-left:auto; background:#FF5A5A; color:#fff; font-size:11px; font-weight:800; border-radius:99px; padding:1px 7px; }
-  aside .foot { margin-top:auto; font-size:12px; color:#7C8DB5; line-height:1.6; padding:8px; }
-  main { flex:1; padding:28px 32px 60px; max-width:1180px; }
-  h1 { font-size:26px; font-weight:800; letter-spacing:-.02em; }
-  .sub { color:var(--muted); margin:6px 0 22px; font-size:14.5px; }
-  .grid { display:grid; gap:14px; }
-  .g4 { grid-template-columns:repeat(4,1fr); } .g3 { grid-template-columns:repeat(3,1fr); } .g2 { grid-template-columns:repeat(2,1fr); }
-  @media (max-width:900px){ .g4,.g3,.g2{grid-template-columns:1fr 1fr} aside{width:180px} main{padding:20px 16px 50px} }
-  @media (max-width:600px){ .g4,.g3,.g2{grid-template-columns:1fr} .layout{flex-direction:column} aside{width:100%} }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
-  .kpi .label { font-size:13px; color:var(--muted); font-weight:600; }
-  .kpi .value { font-size:28px; font-weight:800; margin:6px 0 2px; font-variant-numeric:tabular-nums; }
-  .kpi .src { font-size:12px; color:var(--muted); }
-  .menu-card { cursor:pointer; transition:.15s; }
-  .menu-card:hover { border-color:var(--blue); transform:translateY(-2px); }
-  .menu-card h3 { font-size:17px; margin-bottom:4px; }
-  .menu-card p { font-size:13.5px; color:var(--muted); }
-  .owner { font-size:12.5px; font-weight:700; color:var(--blue); margin-top:10px; }
-  .pill { display:inline-block; font-size:11.5px; font-weight:700; border-radius:99px; padding:2px 9px; }
-  .pill.blue{background:#E4E9FB;color:var(--blue)} .pill.green{background:#DEF7EC;color:var(--green)}
-  .pill.amber{background:#FEF3C7;color:var(--amber)} .pill.red{background:#FDE8E8;color:var(--red)}
-  .pill.gray{background:#EEF1F6;color:var(--muted)}
-  table { width:100%; border-collapse:collapse; font-size:14px; }
-  th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); }
-  th { color:var(--muted); font-size:12.5px; font-weight:700; }
-  td.num,th.num { text-align:right; font-variant-numeric:tabular-nums; }
-  .funnel { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; }
-  .funnel .step { flex:1; min-width:130px; background:linear-gradient(180deg,#EEF2FF,#fff); border:1px solid var(--line); border-radius:14px; padding:14px; text-align:center; }
-  .funnel .step b { font-size:24px; display:block; }
-  .funnel .arrow { align-self:center; color:var(--muted); font-weight:800; }
-  button.btn { background:var(--blue); color:#fff; border:0; border-radius:10px; padding:9px 16px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; }
-  button.btn:hover { background:var(--blue-dark); }
-  button.btn.ghost { background:#fff; color:var(--blue); border:1px solid var(--blue); }
-  button.btn.small { padding:6px 12px; font-size:13px; }
-  button.btn:disabled { opacity:.55; cursor:default; }
-  .chat { display:flex; flex-direction:column; gap:12px; }
-  .msg { max-width:78%; padding:12px 16px; border-radius:16px; font-size:14.5px; line-height:1.6; white-space:pre-wrap; }
-  .msg.user { align-self:flex-end; background:var(--blue); color:#fff; border-bottom-right-radius:4px; }
-  .msg.ai { align-self:flex-start; background:#fff; border:1px solid var(--line); border-bottom-left-radius:4px; }
-  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0; }
-  .chip { border:1px solid var(--line); background:#fff; border-radius:99px; padding:7px 14px; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; }
-  .chip:hover { border-color:var(--blue); color:var(--blue); }
-  .chat-input { display:flex; gap:8px; margin-top:14px; }
-  .chat-input input, .note-form input, textarea.memo {
-    font:inherit; font-size:14.5px; border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:#fff; width:100%;
-  }
-  .chat-input input { flex:1; }
-  .perm { display:flex; gap:10px; align-items:center; background:#FFF7E6; border:1px solid #F5D48B; border-radius:12px; padding:12px 16px; font-size:14px; margin-bottom:18px; }
-  .memo-panel { margin-top:26px; background:#fff; border:1.5px dashed #B9C6E8; border-radius:16px; padding:20px; }
-  .memo-panel h2 { font-size:17px; margin-bottom:4px; }
-  .memo-panel .hint { font-size:13px; color:var(--muted); margin-bottom:14px; }
-  textarea.memo { min-height:130px; line-height:1.65; resize:vertical; }
-  .memo-actions { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }
-  .memo-actions input.author { width:160px; font:inherit; font-size:14px; border:1px solid var(--line); border-radius:10px; padding:9px 12px; }
-  .saved-info { font-size:12.5px; color:var(--muted); }
-  .notes { margin-top:18px; border-top:1px solid var(--line); padding-top:16px; }
-  .notes h3 { font-size:15px; margin-bottom:10px; }
-  .note { background:var(--bg); border-radius:12px; padding:12px 14px; margin-bottom:8px; font-size:14px; line-height:1.6; }
-  .note .meta { font-size:12.5px; color:var(--muted); margin-bottom:3px; display:flex; justify-content:space-between; }
-  .note .del { color:var(--red); cursor:pointer; font-weight:700; background:none; border:0; font:inherit; font-size:12.5px; }
-  .note-form { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
-  .note-form .row { display:flex; gap:8px; }
-  .note-form input.author { width:160px; flex-shrink:0; }
-  #gate { position:fixed; inset:0; background:#10182E; display:none; align-items:center; justify-content:center; z-index:50; }
-  #gate .box { background:#fff; border-radius:20px; padding:36px 32px; width:min(380px,90vw); text-align:center; }
-  #gate img { width:170px; margin-bottom:10px; }
-  #gate h2 { font-size:19px; margin-bottom:6px; }
-  #gate p { color:var(--muted); font-size:14px; margin-bottom:20px; }
-  #gate input { width:100%; font:inherit; font-size:15px; border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px; text-align:center; }
-  #gate button { width:100%; padding:12px; }
-  #gate .err { color:var(--red); font-size:13.5px; min-height:20px; margin-top:8px; }
-  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#161B26; color:#fff; padding:12px 20px; border-radius:12px; font-size:14px; font-weight:600; opacity:0; pointer-events:none; transition:.25s; z-index:60; }
-  .toast.show { opacity:1; }
+:root{
+  --blue:#2A47BF; --blue-dark:#1B2E7E; --navy:#131E52;
+  --ink:#171C2E; --sub:#5B6378; --faint:#8A91A6;
+  --bg:#F3F5FA; --card:#FFFFFF; --line:#E3E7F2; --line2:#EDF0F7;
+  --blue-soft:#EBEEFB; --blue-softer:#F4F6FE;
+  --green:#0E9F6E; --green-soft:#E4F6EF;
+  --amber:#D97706; --amber-soft:#FCF1DE;
+  --red:#DC3A3A; --red-soft:#FDECEC;
+  --violet:#6D4BD8; --violet-soft:#F0EBFC;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(23,28,46,.05),0 8px 24px -16px rgba(23,28,46,.18);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button,[role="button"],select,summary,input{min-height:2.25rem}
+img{max-width:100%}
+h1,h2,h3,p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- layout ---------- */
+.app{display:flex;min-height:100vh}
+.sidebar{width:248px;flex:0 0 248px;background:linear-gradient(180deg,#16235F 0%,#1D2F7C 55%,#24388F 100%);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:22px 16px 18px;z-index:30}
+.brand{padding:2px 6px 18px;border-bottom:1px solid rgba(255,255,255,.16)}
+.brand img{height:34px;width:auto;display:block}
+.brand .sys{margin-top:12px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#C9D2F7}
+.brand .sys span{display:block;margin-top:2px;font-size:10.5px;font-weight:500;letter-spacing:.14em;color:#8FA0E4}
+.nav{margin-top:16px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.nav .group{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#8FA0E4;padding:12px 10px 6px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px;border-radius:10px;font-size:14px;font-weight:600;color:#D6DDF8;transition:background .15s,color .15s}
+.nav button svg{width:18px;height:18px;flex:0 0 18px;opacity:.85}
+.nav button:hover{background:rgba(255,255,255,.09);color:#fff}
+.nav button.active{background:#fff;color:var(--blue-dark);box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+.nav button.active svg{opacity:1}
+.nav .badge{margin-left:auto;font-size:11px;font-weight:800;background:#F5B544;color:#4A3200;border-radius:999px;padding:1px 7px;line-height:1.5}
+.nav button.active .badge{background:var(--blue);color:#fff}
+.side-foot{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)}
+.user-chip{display:flex;align-items:center;gap:10px;padding:6px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 34px}
+.user-chip .nm{font-size:13.5px;font-weight:700;line-height:1.25}
+.user-chip .rl{font-size:11.5px;color:#A9B6EA}
+.mock-note{margin-top:12px;font-size:11px;line-height:1.55;color:#93A4E6;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 11px}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:13px 28px}
+.crumb{font-size:13px;color:var(--faint);font-weight:600;white-space:nowrap}
+.crumb b{color:var(--ink)}
+.topbar .spacer{flex:1}
+.search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:38px;color:var(--faint);font-size:13px;min-width:210px}
+.search svg{width:15px;height:15px}
+.icon-btn{position:relative;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--sub)}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--red);border:1.5px solid #fff}
+.ex-badge{font-size:11.5px;font-weight:800;color:var(--amber);background:var(--amber-soft);border:1px solid #F3DFB8;border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+.content{padding:26px 28px 60px;max-width:1240px;width:100%;margin:0 auto}
+.page{display:none}
+.page.on{display:block;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.page.on{animation:none}}
+
+.page-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.page-head h1{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.page-head .desc{margin-top:5px;font-size:13.5px;color:var(--sub);line-height:1.55}
+.page-head .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.owner{font-size:12.5px;color:var(--sub);font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.owner b{color:var(--blue)}
+
+.btn{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;border-radius:10px;padding:9px 16px;transition:filter .15s,background .15s;white-space:nowrap}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 18px -10px rgba(42,71,191,.8)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-primary:disabled{background:#B9C2E4;cursor:default;box-shadow:none}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:#C6CEE8;background:var(--blue-softer)}
+.btn-soft{background:var(--blue-soft);color:var(--blue)}
+.btn-soft:hover{background:#DDE4F9}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:disabled{background:#A9DCC8;cursor:default}
+
+.seg{display:inline-flex;background:#E9ECF6;border-radius:10px;padding:3px;gap:2px}
+.seg button{font-size:12.5px;font-weight:700;color:var(--sub);padding:6px 13px;border-radius:8px;min-height:32px}
+.seg button.on{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(23,28,46,.12)}
+
+/* ---------- cards / kpi ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-pad{padding:20px 22px}
+.card h2{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.card .sub{font-size:12.5px;color:var(--sub);margin-top:3px;line-height:1.5}
+.card-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.card-head .right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi-grid.c5{grid-template-columns:repeat(5,1fr)}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:17px 18px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--blue)}
+.kpi.green::before{background:var(--green)} .kpi.amber::before{background:#F0A92E} .kpi.violet::before{background:var(--violet)} .kpi.red::before{background:var(--red)}
+.kpi .lb{font-size:12px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:6px}
+.kpi .vl{font-size:27px;font-weight:800;letter-spacing:-.02em;margin-top:7px}
+.kpi .vl small{font-size:14px;font-weight:700;color:var(--sub)}
+.kpi .src{font-size:11.5px;color:var(--faint);margin-top:5px}
+.delta{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px}
+.delta.up{color:var(--green);background:var(--green-soft)}
+.delta.down{color:var(--red);background:var(--red-soft)}
+.delta.flat{color:var(--sub);background:var(--bg)}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:14px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+/* menu cards (home) */
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.menu-card{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;display:flex;gap:16px;align-items:flex-start;width:100%;transition:border-color .15s,transform .15s}
+.menu-card:hover{border-color:#B9C4EC;transform:translateY(-1px)}
+.menu-ico{width:46px;height:46px;border-radius:13px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:0 0 46px}
+.menu-ico svg{width:22px;height:22px}
+.menu-ico.green{background:var(--green-soft);color:var(--green)}
+.menu-ico.amber{background:var(--amber-soft);color:var(--amber)}
+.menu-ico.violet{background:var(--violet-soft);color:var(--violet)}
+.menu-card h3{font-size:16.5px;font-weight:800}
+.menu-card .d{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.55}
+.menu-card .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.menu-card .go{margin-left:auto;color:var(--faint);flex:0 0 auto;margin-top:2px}
+.menu-card .go svg{width:18px;height:18px}
+.chip{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--bg);color:var(--sub);border:1px solid var(--line2)}
+.chip.blue{background:var(--blue-soft);color:var(--blue);border-color:transparent}
+.chip.amber{background:var(--amber-soft);color:var(--amber);border-color:transparent}
+.chip.green{background:var(--green-soft);color:var(--green);border-color:transparent}
+.chip.red{background:var(--red-soft);color:var(--red);border-color:transparent}
+.chip.violet{background:var(--violet-soft);color:var(--violet);border-color:transparent}
+
+/* task queue */
+.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line2)}
+.task:last-child{border-bottom:0;padding-bottom:2px}
+.task:first-of-type{padding-top:2px}
+.task .ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:0 0 34px;background:var(--blue-softer);color:var(--blue)}
+.task .ic svg{width:16px;height:16px}
+.task .tt{font-size:13.5px;font-weight:700;line-height:1.4}
+.task .ts{font-size:12px;color:var(--sub);margin-top:1px}
+.task .right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.link-btn{font-size:12.5px;font-weight:800;color:var(--blue);padding:6px 4px;min-height:32px}
+.link-btn:hover{text-decoration:underline}
+
+/* funnel */
+.funnel{display:flex;flex-direction:column;gap:9px}
+.f-row{display:grid;grid-template-columns:118px 1fr 128px;align-items:center;gap:14px}
+.f-row .fl{font-size:13px;font-weight:700;color:var(--sub);text-align:right}
+.f-bar{height:34px;border-radius:9px;background:var(--blue-softer);position:relative;overflow:hidden}
+.f-fill{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--blue),#4E68D8);display:flex;align-items:center;padding:0 12px;color:#fff;font-size:13px;font-weight:800;min-width:fit-content;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.f-row .fv{font-size:12.5px;color:var(--sub);font-weight:600}
+.f-row .fv b{color:var(--ink)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:0 -22px;padding:0 22px;max-width:calc(100% + 44px)}
+.stack>*,.grid-main>*,.grid-2>*,.chat-layout>*,.review-layout>*{min-width:0}
+.card{min-width:0}
+.doc .tbl-wrap{max-width:100%}
+select.select{max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+th{font-size:11.5px;font-weight:800;color:var(--faint);letter-spacing:.04em;text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child{text-align:left}
+td{padding:12px 10px;border-bottom:1px solid var(--line2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child{text-align:left;font-weight:700}
+tbody tr:hover{background:var(--blue-softer)}
+tr.total td{font-weight:800;background:var(--blue-softer);border-bottom:0}
+td .mini{display:block;font-size:11.5px;color:var(--faint);font-weight:500;margin-top:1px}
+.bar-mini{height:6px;border-radius:99px;background:var(--blue-soft);margin-top:6px;overflow:hidden;min-width:90px}
+.bar-mini i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.st{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.st.wait{background:var(--amber-soft);color:var(--amber)}
+.st.done{background:var(--green-soft);color:var(--green)}
+.st.info{background:var(--blue-soft);color:var(--blue)}
+.st.manual{background:var(--violet-soft);color:var(--violet)}
+.st.fail{background:var(--red-soft);color:var(--red)}
+.st.gray{background:var(--bg);color:var(--sub)}
+
+/* AI briefing */
+.ai-card{background:linear-gradient(150deg,#1B2E7E,#2A47BF 60%,#3D5BD6);color:#fff;border:0}
+.ai-card h2{color:#fff}
+.ai-card .sub{color:#B9C6F5}
+.ai-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:3px 9px;border-radius:999px}
+.ai-tag svg{width:12px;height:12px}
+.ai-card .brief{font-size:14.5px;line-height:1.7;font-weight:600}
+.ai-card .brief b{color:#FFD98A}
+.ai-points{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.ai-points li{display:flex;gap:9px;font-size:13px;line-height:1.6;color:#E3E9FD}
+.ai-points li::before{content:"";width:6px;height:6px;border-radius:50%;background:#FFD98A;flex:0 0 6px;margin-top:8px}
+.ai-card .btn{background:#fff;color:var(--blue-dark)}
+.ai-card .btn-ghost{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+
+/* chat */
+.chat-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}
+.dist{display:flex;flex-direction:column;gap:12px}
+.dist-row{display:grid;grid-template-columns:104px 1fr 64px;gap:12px;align-items:center;font-size:13px}
+.dist-row .dl{font-weight:700;color:var(--sub)}
+.dist-row .dv{text-align:right;font-weight:800}
+.dist-bar{height:12px;border-radius:99px;background:var(--bg);overflow:hidden}
+.dist-bar i{display:block;height:100%;border-radius:99px}
+.chat-card{display:flex;flex-direction:column;overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:11px;padding:16px 20px;border-bottom:1px solid var(--line2)}
+.chat-head .ai-ava{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--blue),#5B78E8);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 38px}
+.chat-head .ai-ava svg{width:19px;height:19px}
+.chat-head .t{font-size:14.5px;font-weight:800}
+.chat-head .s{font-size:12px;color:var(--sub);margin-top:1px}
+.chat-body{padding:18px 20px;display:flex;flex-direction:column;gap:14px;max-height:520px;overflow-y:auto;background:#FAFBFE}
+.msg{max-width:88%;font-size:13.5px;line-height:1.65;padding:12px 15px;border-radius:16px}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:5px;font-weight:600}
+.msg.ai{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px;box-shadow:0 2px 8px -6px rgba(23,28,46,.25)}
+.msg.ai b{color:var(--blue)}
+.msg .src-line{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.msg .src-line .from{font-size:11.5px;color:var(--faint);font-weight:600}
+.evidence{display:none;margin-top:10px;background:var(--blue-softer);border:1px solid var(--blue-soft);border-radius:11px;padding:11px 13px;font-size:12.5px;line-height:1.7;color:var(--sub)}
+.evidence.on{display:block}
+.evidence b{color:var(--ink)}
+.chat-chips{display:flex;gap:7px;flex-wrap:wrap;padding:13px 20px 0}
+.chat-chips button{font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-softer);border:1px solid var(--blue-soft);border-radius:999px;padding:7px 13px;min-height:34px}
+.chat-chips button:hover{background:var(--blue-soft)}
+.chat-input{display:flex;gap:8px;padding:14px 20px 18px}
+.chat-input input{flex:1;border:1px solid var(--line);border-radius:11px;padding:0 14px;font-size:13.5px;font-family:inherit;outline:none;min-width:0}
+.chat-input input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+
+/* content review */
+.review-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.queue-item{display:flex;gap:13px;width:100%;text-align:left;padding:14px;border:1px solid var(--line2);border-radius:13px;background:#fff;margin-bottom:9px;align-items:flex-start;transition:border-color .15s,background .15s}
+.queue-item:hover{border-color:#C6CEE8}
+.queue-item.sel{border-color:var(--blue);background:var(--blue-softer);box-shadow:0 0 0 3px var(--blue-soft)}
+.queue-item .ch{font-size:11px;font-weight:800;border-radius:7px;padding:3px 8px;flex:0 0 auto;margin-top:1px}
+.ch.home{background:var(--blue-soft);color:var(--blue)} .ch.branch{background:var(--green-soft);color:var(--green)}
+.ch.naver{background:#E3F4E5;color:#1E9E4A} .ch.youtube{background:var(--red-soft);color:var(--red)}
+.queue-item .qt{font-size:14px;font-weight:700;line-height:1.45}
+.queue-item .qs{font-size:12px;color:var(--sub);margin-top:3px;line-height:1.5}
+.queue-item .qr{margin-left:auto;flex:0 0 auto;text-align:right}
+.queue-item .qr .when{display:block;font-size:11px;color:var(--faint);margin-top:5px;font-weight:600}
+
+.browser{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.browser-bar{display:flex;align-items:center;gap:10px;background:#EEF1F8;padding:9px 13px;border-bottom:1px solid var(--line)}
+.browser-bar .dots{display:flex;gap:5px}
+.browser-bar .dots i{width:9px;height:9px;border-radius:50%;background:#CBD2E4}
+.browser-bar .url{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:11.5px;color:var(--sub);padding:5px 11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preview-body{padding:20px 22px}
+.preview-body .pv-tag{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:.05em}
+.preview-body h3{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:6px;line-height:1.35}
+.preview-body .pv-meta{font-size:12px;color:var(--faint);margin-top:7px;font-weight:600}
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ba{border-radius:12px;overflow:hidden;border:1px solid var(--line2)}
+.ba .scene{height:118px;position:relative}
+.ba .cap{font-size:11.5px;font-weight:800;padding:7px 11px;background:#fff;display:flex;justify-content:space-between}
+.ba .cap span{color:var(--faint);font-weight:600}
+.scene.before{background:linear-gradient(160deg,#C9CDD6,#AEB4C2)}
+.scene.after{background:linear-gradient(160deg,#DCE8FF,#B9CFFC)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.preview-body .pv-text{font-size:13px;line-height:1.75;color:var(--sub);margin-top:15px}
+.pv-checks{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.publish-box{margin-top:16px;border-top:1px dashed var(--line);padding-top:16px}
+.steps{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.step{display:flex;gap:11px;position:relative;padding-bottom:15px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:10px;top:24px;bottom:0;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step .sd{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--line);flex:0 0 22px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:var(--faint);z-index:1}
+.step.done .sd{background:var(--green);border-color:var(--green);color:#fff}
+.step.doing .sd{border-color:var(--blue);color:var(--blue)}
+.step .st-t{font-size:13px;font-weight:700;padding-top:2px}
+.step .st-s{font-size:12px;color:var(--sub);margin-top:1px;line-height:1.5}
+.step.todo .st-t{color:var(--faint)}
+
+/* settlement doc preview */
+.doc{border:1px solid var(--line);border-radius:14px;padding:24px 26px;background:linear-gradient(180deg,#fff,#FCFDFF)}
+.doc .doc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.doc h3{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.doc .doc-meta{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.6}
+.doc table{min-width:0}
+.doc .sum{display:flex;justify-content:space-between;align-items:center;background:var(--blue-softer);border-radius:11px;padding:14px 16px;margin-top:14px}
+.doc .sum .lb{font-size:13px;font-weight:800}
+.doc .sum .vl{font-size:19px;font-weight:800;color:var(--blue)}
+select.select{border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:13.5px;font-weight:700;font-family:inherit;background:#fff;color:var(--ink);height:38px}
+
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flow .fstep{font-size:12.5px;font-weight:800;background:var(--blue-softer);color:var(--blue-dark);border:1px solid var(--blue-soft);border-radius:999px;padding:7px 13px}
+.flow .arr{color:var(--faint);font-weight:800}
+
+.diff-hero{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch}
+.diff-box{border:1px solid var(--line);border-radius:14px;padding:17px 18px;text-align:center;background:#fff}
+.diff-box .lb{font-size:12px;font-weight:800;color:var(--sub)}
+.diff-box .vl{font-size:23px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+.diff-box.hot{border-color:#F3C6C6;background:#FFF8F8}
+.diff-box.hot .vl{color:var(--red)}
+.diff-op{display:flex;align-items:center;font-size:19px;font-weight:800;color:var(--faint)}
+
+.notice{display:flex;gap:11px;border-radius:13px;padding:14px 16px;font-size:13px;line-height:1.65}
+.notice svg{width:17px;height:17px;flex:0 0 17px;margin-top:2px}
+.notice.amber{background:var(--amber-soft);color:#7A4A05;border:1px solid #F3DFB8}
+.notice.blue{background:var(--blue-softer);color:var(--blue-dark);border:1px solid var(--blue-soft)}
+.notice b{font-weight:800}
+
+/* memo */
+.memo{margin-top:16px;border:1.5px dashed #C6CEE8;border-radius:var(--radius);background:#FBFCFF}
+.memo summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;padding:15px 20px;font-size:13.5px;font-weight:800;color:var(--blue-dark)}
+.memo summary::-webkit-details-marker{display:none}
+.memo summary svg{width:16px;height:16px;color:var(--blue)}
+.memo summary .chev{margin-left:auto;transition:transform .2s;color:var(--faint)}
+.memo[open] summary .chev{transform:rotate(180deg)}
+.memo summary .tag{font-size:10.5px;font-weight:800;color:var(--violet);background:var(--violet-soft);border-radius:999px;padding:2px 8px}
+.memo-body{padding:2px 20px 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 26px}
+.memo-body h4{margin:0 0 6px;font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.03em}
+.memo-body ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.75;color:var(--sub)}
+.memo-body li::marker{color:#B9C4EC}
+
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;border-radius:12px;padding:13px 19px;box-shadow:0 16px 36px -12px rgba(19,30,82,.55);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;max-width:calc(100vw - 32px);text-align:center;line-height:1.5}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+/* 권한 제한 · AI 자동화 초안 · 발행 대상 */
+.nav .lock{margin-left:auto;font-size:10.5px;font-weight:800;background:rgba(255,255,255,.16);color:#FFD98A;border:1px solid rgba(255,217,138,.45);border-radius:999px;padding:1px 7px;line-height:1.5;white-space:nowrap}
+.nav button.active .lock{background:var(--violet-soft);color:var(--violet);border-color:transparent}
+.menu-card.wide{grid-column:1/-1}
+.ai-badge{display:inline-block;vertical-align:2px;margin-left:7px;font-size:10.5px;font-weight:800;color:var(--violet);background:var(--violet-soft);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ch.blog{background:#E3F4E5;color:#1E9E4A}
+.perm-banner{display:flex;gap:12px;align-items:flex-start;background:var(--violet-soft);border:1px solid #DCD2F7;color:#3D2A7A;border-radius:14px;padding:15px 18px;font-size:13.5px;line-height:1.65;margin-bottom:14px}
+.perm-banner svg{width:19px;height:19px;flex:0 0 19px;margin-top:2px;color:var(--violet)}
+.perm-banner b{font-weight:800}
+.msg .draft-card{margin-top:11px;background:var(--blue-softer);border:1px solid var(--blue-soft);border-radius:11px;padding:11px 13px;font-size:12.5px;line-height:1.65;color:var(--sub)}
+.msg .draft-card .dt{font-size:13.5px;font-weight:800;color:var(--ink)}
+.target-box{margin-top:16px;border:1px solid var(--line2);background:#FAFBFE;border-radius:13px;padding:15px 16px}
+.target-box .tb-title{font-size:13px;font-weight:800;margin-bottom:11px}
+.target-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.target-row label{font-size:12px;font-weight:700;color:var(--sub)}
+.target-box .method-desc{font-size:12.5px;color:var(--sub);line-height:1.65;margin-top:11px}
+select.select:disabled{opacity:.45;cursor:default}
+.step.fail .sd{background:var(--red);border-color:var(--red);color:#fff}
+.manual-url{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.manual-url input{flex:1;min-width:180px;border:1px solid var(--line);border-radius:11px;padding:0 14px;font-size:13.5px;font-family:inherit;outline:none;height:42px}
+.manual-url input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+@media (max-width:860px){.menu-card.wide{grid-column:auto}.nav .lock{margin-left:2px}}
+
+@media (max-width:1080px){
+  .kpi-grid.c5{grid-template-columns:repeat(3,1fr)}
+  .grid-main,.chat-layout,.review-layout{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .app{flex-direction:column}
+  .sidebar{width:100%;flex:none;height:auto;position:static;padding:16px 16px 12px}
+  .brand{display:flex;align-items:center;gap:14px;padding-bottom:13px}
+  .brand img{height:28px}
+  .brand .sys{margin-top:0}
+  .nav{flex-direction:row;flex-wrap:wrap;margin-top:12px;overflow:visible}
+  .nav .group{display:none}
+  .nav button{width:auto;padding:8px 12px;font-size:13px;border-radius:999px;background:rgba(255,255,255,.08)}
+  .nav button svg{display:none}
+  .nav .badge{margin-left:2px}
+  .side-foot{display:none}
+  .topbar{padding:11px 16px}
+  .search{display:none}
+  .content{padding:20px 16px 56px}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .kpi-grid.c5{grid-template-columns:repeat(2,1fr)}
+  .menu-grid,.grid-2,.grid-3{grid-template-columns:1fr}
+  .f-row{grid-template-columns:86px 1fr;gap:10px}
+  .f-row .fv{grid-column:2}
+  .diff-hero{grid-template-columns:1fr}
+  .diff-op{justify-content:center;transform:rotate(90deg)}
+  .memo-body{grid-template-columns:1fr}
+  .page-head h1{font-size:22px}
+  .page-head .actions{margin-left:0}
+  .msg{max-width:94%}
+  .doc td,.doc th{white-space:normal}
+  .doc{padding:20px 18px}
+}
+
+/* ---------- 회의 기록 패널 · 비밀번호 게이트 (배포용 추가) ---------- */
+.meeting-panel{margin-top:18px;background:#fff;border:1.5px dashed #B9C6E8;border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.meeting-panel h2{font-size:17px;margin-bottom:4px}
+.meeting-panel .hint{font-size:13px;color:var(--sub);margin-bottom:14px;line-height:1.6}
+.meeting-panel textarea.memo-text{width:100%;min-height:180px;line-height:1.65;resize:vertical;font:inherit;font-size:14.5px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink)}
+.meeting-panel .memo-actions{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.meeting-panel input.author,.meeting-panel input.note-input{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink)}
+.meeting-panel input.author{width:160px}
+.meeting-panel .saved-info{font-size:12.5px;color:var(--sub)}
+.meeting-panel .notes{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.meeting-panel .notes h3{font-size:15px;margin-bottom:10px}
+.meeting-panel .note{background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.meeting-panel .note .meta{font-size:12.5px;color:var(--sub);margin-bottom:3px;display:flex;justify-content:space-between;gap:12px}
+.meeting-panel .note .del{color:var(--red);cursor:pointer;font-weight:700;font-size:12.5px;padding:0;min-height:auto}
+.meeting-panel .note-form{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.meeting-panel .note-form .note-input{flex:1;min-width:200px}
+#gate{position:fixed;inset:0;background:#10182E;display:flex;align-items:center;justify-content:center;z-index:100}
+#gate .box{background:#fff;border-radius:20px;padding:36px 32px;width:min(380px,90vw);text-align:center}
+#gate img{width:170px;margin-bottom:10px}
+#gate h2{font-size:19px;margin-bottom:6px}
+#gate p{color:var(--sub);font-size:14px;margin-bottom:20px}
+#gate input{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;text-align:center}
+#gate button{width:100%;padding:12px;background:var(--blue);color:#fff;border-radius:10px;font-weight:700;font-size:15px}
+#gate button:hover{background:var(--blue-dark)}
+#gate .err{color:var(--red);font-size:13.5px;min-height:20px;margin-top:8px}
 </style>
 </head>
 <body>
-
 <div id="gate">
   <div class="box">
     <img src="/logo.svg" alt="창호마스터 이음">
     <h2>이음 통합 AI 인텔리전스</h2>
     <p>내부 회의용 목업입니다. 비밀번호를 입력하세요.</p>
     <input type="password" id="gate-pw" placeholder="비밀번호" autocomplete="current-password">
-    <button class="btn" id="gate-btn">입장하기</button>
+    <button id="gate-btn">입장하기</button>
     <div class="err" id="gate-err"></div>
   </div>
 </div>
 
-<div class="layout">
-  <aside>
-    <div class="logo"><img src="/logo.svg" alt="창호마스터 이음"></div>
-    <div class="portal">IEUM INTELLIGENCE</div>
-    <nav id="nav"></nav>
-    <div class="foot">UI 목업 · 수치는 예시<br>메모와 회의 기록은 서버에 저장되어 접속자 전원이 같은 내용을 봅니다.</div>
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTg2IiBoZWlnaHQ9IjM4IiB2aWV3Qm94PSIwIDAgMTg2IDM4IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMTMzMV84OTU0KSI+CjxwYXRoIGQ9Ik0zOCAzOEgwVjBIMzhWMzhaTTEuNTE5NTMgMjcuMDg4OVYzNi40ODA1SDE4LjI0MDJWMjcuMDg4OUw5Ljg3OTg4IDIwLjgxOTNMMS41MTk1MyAyNy4wODg5Wk0xOS43NTk4IDM2LjQ4MDVIMzYuNDgwNVYxOS43NTk4SDE5Ljc1OThWMzYuNDgwNVpNMzMuNDQwNCAzMy40NDA0SDIyLjc5OThWMjIuNzk5OEgzMy40NDA0VjMzLjQ0MDRaTTI0LjMyMDMgMzEuOTE5OUgzMS45MTk5VjI0LjMyMDNIMjQuMzIwM1YzMS45MTk5Wk04LjEyNjk1IDI4LjIyODVDOC44NDk3NyAyOC4yMjg1IDkuNDQ3NzkgMjguNTAzNyA5LjkyNjc2IDI4Ljc3MjVDMTAuNDY0OCAyOS4wNzQ0IDEwLjc2NjggMjkuMzAyMSAxMS4xODM2IDI5LjQ4MjRDMTEuNTM0IDI5LjYzMzkgMTEuODUwNCAyOS42ODgyIDEyLjIxOTcgMjkuNTkyOEMxMi42MTUgMjkuNDkwNSAxMy4xNjAzIDI5LjE5MzIgMTMuOTAyMyAyOC40NTEyTDE0Ljk3NzUgMjkuNTI2NEMxNC4xMzE2IDMwLjM3MjMgMTMuMzU2OSAzMC44Njk3IDEyLjU5OTYgMzEuMDY1NEMxMS44MTY2IDMxLjI2NzcgMTEuMTQ3NSAzMS4xMjMzIDEwLjU4MDEgMzAuODc3OUMxMC4wNzg5IDMwLjY2MTEgOS41MjkxOSAzMC4yOTMxIDkuMTgyNjIgMzAuMDk4NkM4Ljc3Njk5IDI5Ljg3MSA4LjQ1NjYxIDI5Ljc0OTEgOC4xMjY5NSAyOS43NDlDNy4yNTkwMSAyOS43NDkgNi43MjE3NSAzMC4wMzM0IDYuNDA4MiAzMC4yODQyQzYuMjQ2ODUgMzAuNDEzMyA2LjEzNjg4IDMwLjU0MDEgNi4wNzAzMSAzMC42Mjg5QzYuMDM3MTkgMzAuNjczMSA2LjAxNTUxIDMwLjcwNzUgNi4wMDM5MSAzMC43MjY2QzUuOTk4MTggMzAuNzM2IDUuOTk0OCAzMC43NDIgNS45OTQxNCAzMC43NDMyTDUuOTk5MDIgMzAuNzMzNEw0LjY0MDYyIDMwLjA1MThMNC42NDM1NSAzMC4wNDQ5QzQuNjQ1IDMwLjA0MjEgNC42NDc1OCAzMC4wMzg3IDQuNjQ5NDEgMzAuMDM1MkM0LjY1MyAzMC4wMjgzIDQuNjU3MDEgMzAuMDIgNC42NjIxMSAzMC4wMTA3QzQuNjcyNzYgMjkuOTkxNCA0LjY4NzU1IDI5Ljk2NjQgNC43MDUwOCAyOS45Mzc1QzQuNzQwMDggMjkuODc5OSA0Ljc4OTEyIDI5LjgwNCA0Ljg1NDQ5IDI5LjcxNjhDNC45ODUxOCAyOS41NDI2IDUuMTgyMjcgMjkuMzE5MSA1LjQ1ODk4IDI5LjA5NzdDNi4wMjI2MSAyOC42NDY4IDYuODg5NzQgMjguMjI4NSA4LjEyNjk1IDI4LjIyODVaTTEuNTE5NTMgMjUuMTg5NUw4Ljc1ODc5IDE5Ljc1OThIMS41MTk1M1YyNS4xODk1Wk0xOC4yNDAyIDI1LjE4OTVWMTkuNzU5OEgxMS4wMDFMMTguMjQwMiAyNS4xODk1Wk0xLjUxOTUzIDE4LjI0MDJIMTguMjQwMlYxLjUxOTUzSDEuNTE5NTNWMTguMjQwMlpNMTkuNzU5OCAxOC4yNDAySDM2LjQ4MDVWMS41MTk1M0gxOS43NTk4VjE4LjI0MDJaTTkuODc5ODggNC41NjA1NUMxMi44MTc5IDQuNTYwNTUgMTUuMiA2Ljk0MTkgMTUuMjAwMiA5Ljg3OTg4QzE1LjIwMDIgMTIuODE4IDEyLjgxOCAxNS4yMDAyIDkuODc5ODggMTUuMjAwMkM2Ljk0MTc2IDE1LjIwMDIgNC41NTk1NyAxMi44MTggNC41NTk1NyA5Ljg3OTg4QzQuNTU5NzggNi45NDE5MyA2Ljk0MTg5IDQuNTYwNTkgOS44Nzk4OCA0LjU2MDU1Wk0yOC4xMjAxIDQuNTYwNTVDMzEuMDU4MSA0LjU2MDU1IDMzLjQ0MDIgNi45NDE5IDMzLjQ0MDQgOS44Nzk4OEMzMy40NDA0IDEyLjgxOCAzMS4wNTgzIDE1LjIwMDIgMjguMTIwMSAxNS4yMDAyQzI1LjE4MiAxNS4yMDAyIDIyLjc5OTggMTIuODE4IDIyLjc5OTggOS44Nzk4OEMyMi44IDYuOTQxOTEgMjUuMTgyMSA0LjU2MDU2IDI4LjEyMDEgNC41NjA1NVpNOS44Nzk4OCA2LjA4MDA4QzcuNzgxMzYgNi4wODAxMiA2LjA4MDI4IDcuNzgxNCA2LjA4MDA4IDkuODc5ODhDNi4wODAwOCAxMS45Nzg1IDcuNzgxMjMgMTMuNjgwNiA5Ljg3OTg4IDEzLjY4MDdDMTEuOTc4NiAxMy42ODA3IDEzLjY3OTcgMTEuOTc4NiAxMy42Nzk3IDkuODc5ODhDMTMuNjc5NSA3Ljc4MTM4IDExLjk3ODQgNi4wODAwOCA5Ljg3OTg4IDYuMDgwMDhaTTI4LjEyMDEgNi4wODAwOEMyNi4wMjE2IDYuMDgwMSAyNC4zMjA1IDcuNzgxMzkgMjQuMzIwMyA5Ljg3OTg4QzI0LjMyMDMgMTEuOTc4NiAyNi4wMjE1IDEzLjY4MDYgMjguMTIwMSAxMy42ODA3QzMwLjIxODggMTMuNjgwNyAzMS45MTk5IDExLjk3ODYgMzEuOTE5OSA5Ljg3OTg4QzMxLjkxOTcgNy43ODEzOCAzMC4yMTg3IDYuMDgwMDggMjguMTIwMSA2LjA4MDA4WiIgZmlsbD0iIzJBNDdCRiIvPgo8cGF0aCBkPSJNNDguMDA4NCAxMC45MTJWOC40ODhINTAuNjI0NFYxMC45MTJINTUuMDQwNFYxMy4wMjRINTAuNjI0NFYxMy4xMkM1MC42MjQ0IDE0LjM1MiA1MS4wNTY0IDE1LjQ3MiA1MS45MjA0IDE2LjQ4QzUyLjgwMDQgMTcuNDg4IDU0LjA0ODQgMTguMjE2IDU1LjY2NDQgMTguNjY0TDU0LjQ2NDQgMjAuNzA0QzUzLjI4MDQgMjAuMzY4IDUyLjI1NjQgMTkuODcyIDUxLjM5MjQgMTkuMjE2QzUwLjU0NDQgMTguNTQ0IDQ5Ljg3MjQgMTcuNzQ0IDQ5LjM3NjQgMTYuODE2QzQ4Ljg5NjQgMTcuODU2IDQ4LjIxNjQgMTguNzYgNDcuMzM2NCAxOS41MjhDNDYuNDU2NCAyMC4yOCA0NS40MDA0IDIwLjg0OCA0NC4xNjg0IDIxLjIzMkw0Mi45MjA0IDE5LjE5MkM0NC41MzY0IDE4LjcxMiA0NS43ODQ0IDE3LjkyIDQ2LjY2NDQgMTYuODE2QzQ3LjU2MDQgMTUuNzEyIDQ4LjAwODQgMTQuNDggNDguMDA4NCAxMy4xMlYxMy4wMjRINDMuNTkyNFYxMC45MTJINDguMDA4NFpNNTkuNjk2NCA4LjU4NFYxMy43OTJINjIuNjcyNFYxNS45NzZINTkuNjk2NFYyMS41Mkg1Ny4wNTY0VjguNTg0SDU5LjY5NjRaTTUyLjgwODQgMjEuOTc2QzU1LjAzMjQgMjEuOTc2IDU2Ljc3NjQgMjIuMzI4IDU4LjA0MDQgMjMuMDMyQzU5LjMwNDQgMjMuNzIgNTkuOTM2NCAyNC42ODggNTkuOTM2NCAyNS45MzZDNTkuOTM2NCAyNy4xODQgNTkuMzA0NCAyOC4xNTIgNTguMDQwNCAyOC44NEM1Ni43NzY0IDI5LjU0NCA1NS4wMzI0IDI5Ljg5NiA1Mi44MDg0IDI5Ljg5NkM1MC41ODQ0IDI5Ljg5NiA0OC44MzI0IDI5LjU0NCA0Ny41NTI0IDI4Ljg0QzQ2LjI4ODQgMjguMTUyIDQ1LjY1NjQgMjcuMTg0IDQ1LjY1NjQgMjUuOTM2QzQ1LjY1NjQgMjQuNjg4IDQ2LjI4ODQgMjMuNzIgNDcuNTUyNCAyMy4wMzJDNDguODMyNCAyMi4zMjggNTAuNTg0NCAyMS45NzYgNTIuODA4NCAyMS45NzZaTTUyLjgwODQgMjMuOTkyQzUxLjMzNjQgMjMuOTkyIDUwLjIwODQgMjQuMTYgNDkuNDI0NCAyNC40OTZDNDguNjU2NCAyNC44MTYgNDguMjcyNCAyNS4yOTYgNDguMjcyNCAyNS45MzZDNDguMjcyNCAyNi41NzYgNDguNjU2NCAyNy4wNjQgNDkuNDI0NCAyNy40QzUwLjIwODQgMjcuNzM2IDUxLjMzNjQgMjcuOTA0IDUyLjgwODQgMjcuOTA0QzU0LjI0ODQgMjcuOTA0IDU1LjM2MDQgMjcuNzM2IDU2LjE0NDQgMjcuNEM1Ni45NDQ0IDI3LjA2NCA1Ny4zNDQ0IDI2LjU3NiA1Ny4zNDQ0IDI1LjkzNkM1Ny4zNDQ0IDI1LjMxMiA1Ni45NTI0IDI0LjgzMiA1Ni4xNjg0IDI0LjQ5NkM1NS4zODQ0IDI0LjE2IDU0LjI2NDQgMjMuOTkyIDUyLjgwODQgMjMuOTkyWk03MS4zMTMgMTEuMzkyVjguODI0SDczLjk3N1YxMS4zOTJIODEuMzkzVjEzLjUwNEg2My44OTdWMTEuMzkySDcxLjMxM1pNNzEuMzEzIDI1LjQ4VjIyLjg0QzY5LjQ4OSAyMi42OTYgNjguMDU3IDIyLjI3MiA2Ny4wMTcgMjEuNTY4QzY1Ljk5MyAyMC44NDggNjUuNDgxIDE5LjkwNCA2NS40ODEgMTguNzM2QzY1LjQ4MSAxNy40NCA2Ni4xMTMgMTYuNDMyIDY3LjM3NyAxNS43MTJDNjguNjU3IDE0Ljk3NiA3MC40MDkgMTQuNjA4IDcyLjYzMyAxNC42MDhDNzQuODQxIDE0LjYwOCA3Ni41NzcgMTQuOTc2IDc3Ljg0MSAxNS43MTJDNzkuMTIxIDE2LjQzMiA3OS43NjEgMTcuNDQgNzkuNzYxIDE4LjczNkM3OS43NjEgMTkuODg4IDc5LjI0OSAyMC44MjQgNzguMjI1IDIxLjU0NEM3Ny4yMDEgMjIuMjY0IDc1Ljc4NSAyMi42OTYgNzMuOTc3IDIyLjg0VjI1LjQ4SDgyLjM1M1YyNy42MTZINjMuMDA5VjI1LjQ4SDcxLjMxM1pNNzIuNjMzIDE2LjY0OEM3MS4yMDkgMTYuNjQ4IDcwLjEwNSAxNi44MzIgNjkuMzIxIDE3LjJDNjguNTUzIDE3LjU1MiA2OC4xNjkgMTguMDY0IDY4LjE2OSAxOC43MzZDNjguMTY5IDE5LjQyNCA2OC41NTMgMTkuOTQ0IDY5LjMyMSAyMC4yOTZDNzAuMDg5IDIwLjY0OCA3MS4xOTMgMjAuODI0IDcyLjYzMyAyMC44MjRDNzQuMDU3IDIwLjgyNCA3NS4xNTMgMjAuNjQ4IDc1LjkyMSAyMC4yOTZDNzYuNjg5IDE5LjkyOCA3Ny4wNzMgMTkuNDA4IDc3LjA3MyAxOC43MzZDNzcuMDczIDE4LjA2NCA3Ni42ODkgMTcuNTUyIDc1LjkyMSAxNy4yQzc1LjE1MyAxNi44MzIgNzQuMDU3IDE2LjY0OCA3Mi42MzMgMTYuNjQ4Wk05My44MjU1IDEwLjYyNFYyNC42NjRIODMuNzY5NVYxMC42MjRIOTMuODI1NVpNODYuMzYxNSAxMi43MTJWMjIuNTUySDkxLjIzMzVWMTIuNzEySDg2LjM2MTVaTTk5LjY1NzUgOC41ODRWMTYuODE2SDEwMi44OThWMTlIOTkuNjU3NVYyOS45NDRIOTYuOTkzNVY4LjU4NEg5OS42NTc1Wk0xMTQuMDEgOS44OFYxMS40NjRDMTE0LjAxIDEyLjU2OCAxMTQuMzM4IDEzLjY0IDExNC45OTQgMTQuNjhDMTE1LjY1IDE1LjcyIDExNi41NTQgMTYuNjE2IDExNy43MDYgMTcuMzY4QzExOC44NzQgMTguMTA0IDEyMC4xNzggMTguNiAxMjEuNjE4IDE4Ljg1NkwxMjAuNDY2IDIxLjA0QzExOC42OSAyMC42ODggMTE3LjEwNiAyMC4wMDggMTE1LjcxNCAxOUMxMTQuMzM4IDE3Ljk3NiAxMTMuMzA2IDE2Ljc0NCAxMTIuNjE4IDE1LjMwNEMxMTEuOTE0IDE2LjcyOCAxMTAuODY2IDE3Ljk1MiAxMDkuNDc0IDE4Ljk3NkMxMDguMDk4IDIwIDEwNi41MyAyMC42ODggMTA0Ljc3IDIxLjA0TDEwMy42NDIgMTguODU2QzEwNS4wNjYgMTguNiAxMDYuMzU0IDE4LjA5NiAxMDcuNTA2IDE3LjM0NEMxMDguNjc0IDE2LjU5MiAxMDkuNTg2IDE1LjY5NiAxMTAuMjQyIDE0LjY1NkMxMTAuODk4IDEzLjYxNiAxMTEuMjI2IDEyLjU1MiAxMTEuMjI2IDExLjQ2NFY5Ljg4SDExNC4wMVpNMTIyLjM4NiAyNS4wNDhWMjcuMjA4SDEwMy4wNDJWMjUuMDQ4SDEyMi4zODZaTTE0MC44NDMgOC41MzZWMjkuOTY4SDEzOC4yMjdWMTguNDI0SDEzNC4yNDNWMTYuMzEySDEzOC4yMjdWOC41MzZIMTQwLjg0M1pNMTMzLjg4MyAxMC40MDhWMTIuNTY4SDEyNi42MzVWMTYuMzZIMTMzLjA5MVYxOC40NDhIMTI2LjYzNVYyMi44ODhDMTI4LjQxMSAyMi44NzIgMTI5LjkzMSAyMi44MjQgMTMxLjE5NSAyMi43NDRDMTMyLjQ1OSAyMi42NjQgMTMzLjczMSAyMi41MiAxMzUuMDExIDIyLjMxMkwxMzUuMjc1IDI0LjQyNEMxMzMuODE5IDI0LjY2NCAxMzIuMzcxIDI0LjgyNCAxMzAuOTMxIDI0LjkwNEMxMjkuNTA3IDI0Ljk4NCAxMjcuNzYzIDI1LjAyNCAxMjUuNjk5IDI1LjAyNEgxMjQuMDE5VjEwLjQwOEgxMzMuODgzWk0xNjUuMjYyIDguNTM2VjI5Ljk2OEgxNjIuNTk4VjguNTM2SDE2NS4yNjJaTTE1My44MzggMTAuMDk2QzE1NC45MSAxMC4wOTYgMTU1Ljg2MiAxMC40MDggMTU2LjY5NCAxMS4wMzJDMTU3LjU0MiAxMS42NCAxNTguMTk4IDEyLjUyIDE1OC42NjIgMTMuNjcyQzE1OS4xNDIgMTQuODA4IDE1OS4zODIgMTYuMTM2IDE1OS4zODIgMTcuNjU2QzE1OS4zODIgMTkuMTc2IDE1OS4xNDIgMjAuNTEyIDE1OC42NjIgMjEuNjY0QzE1OC4xOTggMjIuODE2IDE1Ny41NDIgMjMuNzA0IDE1Ni42OTQgMjQuMzI4QzE1NS44NjIgMjQuOTM2IDE1NC45MSAyNS4yNCAxNTMuODM4IDI1LjI0QzE1Mi43NjYgMjUuMjQgMTUxLjgwNiAyNC45MzYgMTUwLjk1OCAyNC4zMjhDMTUwLjEyNiAyMy43MDQgMTQ5LjQ3IDIyLjgxNiAxNDguOTkgMjEuNjY0QzE0OC41MjYgMjAuNTEyIDE0OC4yOTQgMTkuMTc2IDE0OC4yOTQgMTcuNjU2QzE0OC4yOTQgMTYuMTM2IDE0OC41MjYgMTQuODA4IDE0OC45OSAxMy42NzJDMTQ5LjQ3IDEyLjUyIDE1MC4xMjYgMTEuNjQgMTUwLjk1OCAxMS4wMzJDMTUxLjgwNiAxMC40MDggMTUyLjc2NiAxMC4wOTYgMTUzLjgzOCAxMC4wOTZaTTE1My44MzggMTIuNDk2QzE1Mi45NDIgMTIuNDk2IDE1Mi4yMTQgMTIuOTYgMTUxLjY1NCAxMy44ODhDMTUxLjExIDE0LjggMTUwLjgzOCAxNi4wNTYgMTUwLjgzOCAxNy42NTZDMTUwLjgzOCAxOS4yNzIgMTUxLjExIDIwLjU0NCAxNTEuNjU0IDIxLjQ3MkMxNTIuMjE0IDIyLjQgMTUyLjk0MiAyMi44NjQgMTUzLjgzOCAyMi44NjRDMTU0LjczNCAyMi44NjQgMTU1LjQ1NCAyMi40IDE1NS45OTggMjEuNDcyQzE1Ni41NTggMjAuNTQ0IDE1Ni44MzggMTkuMjcyIDE1Ni44MzggMTcuNjU2QzE1Ni44MzggMTYuMDU2IDE1Ni41NTggMTQuOCAxNTUuOTk4IDEzLjg4OEMxNTUuNDU0IDEyLjk2IDE1NC43MzQgMTIuNDk2IDE1My44MzggMTIuNDk2Wk0xNzcuMzExIDkuMDE2QzE3OC44NjMgOS4wMTYgMTgwLjIxNSA5LjE4NCAxODEuMzY3IDkuNTJDMTgyLjUxOSA5Ljg0IDE4My40MDcgMTAuMzEyIDE4NC4wMzEgMTAuOTM2QzE4NC42NTUgMTEuNTQ0IDE4NC45NjcgMTIuMjcyIDE4NC45NjcgMTMuMTJDMTg0Ljk2NyAxMy45NjggMTg0LjY1NSAxNC43MDQgMTg0LjAzMSAxNS4zMjhDMTgzLjQwNyAxNS45MzYgMTgyLjUxOSAxNi40MDggMTgxLjM2NyAxNi43NDRDMTgwLjIxNSAxNy4wNjQgMTc4Ljg2MyAxNy4yMjQgMTc3LjMxMSAxNy4yMjRDMTc1Ljc1OSAxNy4yMjQgMTc0LjQwNyAxNy4wNjQgMTczLjI1NSAxNi43NDRDMTcyLjEwMyAxNi40MDggMTcxLjIxNSAxNS45MzYgMTcwLjU5MSAxNS4zMjhDMTY5Ljk2NyAxNC43MDQgMTY5LjY1NSAxMy45NjggMTY5LjY1NSAxMy4xMkMxNjkuNjU1IDEyLjI3MiAxNjkuOTY3IDExLjU0NCAxNzAuNTkxIDEwLjkzNkMxNzEuMjE1IDEwLjMxMiAxNzIuMTAzIDkuODQgMTczLjI1NSA5LjUyQzE3NC40MDcgOS4xODQgMTc1Ljc1OSA5LjAxNiAxNzcuMzExIDkuMDE2Wk0xNzcuMzExIDExLjA1NkMxNzUuNzI3IDExLjA1NiAxNzQuNTAzIDExLjIzMiAxNzMuNjM5IDExLjU4NEMxNzIuNzkxIDExLjkzNiAxNzIuMzY3IDEyLjQ0OCAxNzIuMzY3IDEzLjEyQzE3Mi4zNjcgMTMuNzkyIDE3Mi43OTkgMTQuMzA0IDE3My42NjMgMTQuNjU2QzE3NC41MjcgMTUuMDA4IDE3NS43NDMgMTUuMTg0IDE3Ny4zMTEgMTUuMTg0QzE3OC44NzkgMTUuMTg0IDE4MC4wODcgMTUuMDA4IDE4MC45MzUgMTQuNjU2QzE4MS43OTkgMTQuMzA0IDE4Mi4yMzEgMTMuNzkyIDE4Mi4yMzEgMTMuMTJDMTgyLjIzMSAxMi40NDggMTgxLjc5OSAxMS45MzYgMTgwLjkzNSAxMS41ODRDMTgwLjA4NyAxMS4yMzIgMTc4Ljg3OSAxMS4wNTYgMTc3LjMxMSAxMS4wNTZaTTE4NC42MzEgMjIuNTA0VjI5LjY4SDE2OS45NDNWMjIuNTA0SDE4NC42MzFaTTE3Mi41MzUgMjQuNTkyVjI3LjU5MkgxODIuMDM5VjI0LjU5MkgxNzIuNTM1Wk0xODYuOTU5IDE4LjY4OFYyMC43NzZIMTY3LjY2M1YxOC42ODhIMTg2Ljk1OVoiIGZpbGw9IndoaXRlIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMTMzMV84OTU0Ij4KPHJlY3Qgd2lkdGg9IjE4NiIgaGVpZ2h0PSIzOCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K" alt="창호마스터 이음" />
+      <div class="sys">통합 AI 인텔리전스<span>IEUM INTELLIGENCE</span></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="파트 메뉴">
+      <div class="group">운영</div>
+      <button data-page="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>통합 홈</button>
+      <button data-page="marketing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>마케팅 AI</button>
+      <button data-page="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg>마케팅 AI 대화</button>
+      <button data-page="content-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/><path d="m15 5 3 3"/></svg>콘텐츠 AI 대화<span class="lock">권한 제한</span></button>
+      <button data-page="content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>콘텐츠 검수함<span class="badge" id="navContentBadge">8</span></button>
+      <div class="group">정산</div>
+      <button data-page="sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>영업정산</button>
+      <button data-page="construction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>시공정산</button>
+      <button data-page="manufacturing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V9l5 3V9l5 3V4h6v16"/></svg>제작정산</button>
+    </nav>
+    <div class="side-foot">
+      <div class="user-chip">
+        <div class="avatar">박</div>
+        <div><div class="nm">박주황 팀장</div><div class="rl">마케팅 · 전체 관리자</div></div>
+      </div>
+      <div class="mock-note">화면 목업입니다. 표시된 수치는 기획안의 예시 값이며 실제 데이터와 연결되어 있지 않습니다.</div>
+    </div>
   </aside>
-  <main id="main"></main>
-</div>
-<div class="toast" id="toast"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <div class="topbar">
+      <div class="crumb">이음 통합 AI 인텔리전스 · <b id="crumbPage">통합 홈</b></div>
+      <div class="spacer"></div>
+      <span class="ex-badge">예시 데이터</span>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>현장 · 캠페인 · 정산 건 검색</div>
+      <button class="icon-btn" id="bellBtn" aria-label="알림"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot"></span></button>
+    </div>
+
+    <div class="content">
+
+<!-- ============================================================ -->
+<!-- 1) 통합 홈 -->
+<!-- ============================================================ -->
+<section class="page on" id="page-home">
+  <div class="page-head">
+    <div>
+      <h1>오늘의 처리 현황</h1>
+      <p class="desc">마지막 갱신 09:10 · 예시 수치입니다. 홈은 요약과 진입을 담당하고, 각 파트는 담당자가 자기 화면에서 운영합니다.</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost" data-toast="실제 구축 시 광고 API·관리시스템 API를 다시 읽어 갱신 시각과 실패 여부를 표시합니다."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>새로고침</button>
+      <button class="btn btn-primary" data-goto="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>마케팅 AI에게 질문</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lb">오늘 광고비</div><div class="vl num">82<small>만 원</small></div><div class="src">광고 API · 예시</div></div>
+    <div class="kpi green"><div class="lb">유효 DB</div><div class="vl num">31<small>건</small></div><div class="src">관리시스템 API · 예시</div></div>
+    <div class="kpi amber"><div class="lb">검수 대기</div><div class="vl num"><span id="homeReviewCount">8</span><small>건</small></div><div class="src">콘텐츠 검수함</div></div>
+    <div class="kpi violet"><div class="lb">정산 확인</div><div class="vl num">4<small>건</small></div><div class="src">영업정산 연결</div></div>
+  </div>
+
+  <div class="grid-main">
+    <div class="stack">
+      <div class="menu-grid">
+        <button class="menu-card" data-goto="marketing">
+          <div class="menu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+          <div>
+            <h3>마케팅 AI</h3>
+            <p class="d">광고 지출부터 계약금 입금까지, 성과·AI 대화·콘텐츠 검수</p>
+            <div class="meta"><span class="chip blue">박주황 팀장</span><span class="chip blue">이준호 팀장</span><span class="chip amber">배정률 점검 필요</span></div>
+          </div>
+          <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></div>
+        </button>
+        <button class="menu-card" data-goto="content">
+          <div class="menu-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div>
+          <div>
+            <h3>콘텐츠 검수함</h3>
+            <p class="d">AI 자동화 초안을 검수대기로 받아 검수 후 채널 API로 발행 (블로그는 반자동)</p>
+            <div class="meta"><span class="chip blue">박주황 팀장</span><span class="chip blue">이준호 팀장</span><span class="chip">검수 대기 <span class="num" data-review-count>8</span>건</span></div>
+          </div>
+          <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></div>
+        </button>
+        <button class="menu-card" data-goto="sales">
+          <div class="menu-ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+          <div>
+            <h3>영업정산</h3>
+            <p class="d">기존 대시보드를 그대로 연결해 진입, 권한은 기존 화면에서 검증</p>
+            <div class="meta"><span class="chip blue">김찬우 과장</span><span class="chip violet">기존 화면 연결</span></div>
+          </div>
+          <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></div>
+        </button>
+        <button class="menu-card" data-goto="construction">
+          <div class="menu-ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div>
+          <div>
+            <h3>시공정산</h3>
+            <p class="d">견적서 연동으로 현장별 시공비 산정, 팀별 정산서 확정·전달</p>
+            <div class="meta"><span class="chip blue">김종호 대리</span><span class="chip amber">요구사항 수집 예정</span></div>
+          </div>
+          <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></div>
+        </button>
+        <button class="menu-card" data-goto="manufacturing">
+          <div class="menu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V9l5 3V9l5 3V4h6v16"/></svg></div>
+          <div>
+            <h3>제작정산</h3>
+            <p class="d">업체별 매입가 비교, 이음 예상액과 제작사 청구액 대조</p>
+            <div class="meta"><span class="chip blue">이만철 차장</span><span class="chip amber">요구사항 수집 예정</span></div>
+          </div>
+          <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></div>
+        </button>
+        <button class="menu-card" data-goto="chat">
+          <div class="menu-ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div>
+            <h3>마케팅 AI 대화</h3>
+            <p class="d">광고 성과 분석 전용 — 배정률·CPL·소재 성과를 근거 수치와 함께 답변</p>
+            <div class="meta"><span class="chip blue">성과 분석 전용</span><span class="chip">배정률 · CPL · 소재</span><span class="chip">근거 보기 제공</span></div>
+          </div>
+          <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></div>
+        </button>
+        <button class="menu-card wide" data-goto="content-chat">
+          <div class="menu-ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/><path d="m15 5 3 3"/></svg></div>
+          <div>
+            <h3>콘텐츠 AI 대화</h3>
+            <p class="d">“블로그 자동화 발행해줘”라고 명령하면 AI가 채널별 초안을 만들어 검수대기 상태로 콘텐츠 검수함에 넣습니다. 발행은 담당자 검수 후에만 실행됩니다.</p>
+            <div class="meta"><span class="chip violet">박주황 팀장 · 이준호 팀장만 접근</span><span class="chip">공홈</span><span class="chip">지점사이트</span><span class="chip">블로그</span><span class="chip">유튜브</span><span class="chip amber">AI 자동화 콘텐츠자산 프로젝트</span></div>
+          </div>
+          <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="card-head">
+        <div><h2>오늘 확인할 업무</h2><p class="sub">담당자별로 먼저 처리할 항목</p></div>
+      </div>
+      <div class="task">
+        <div class="ic" style="background:var(--amber-soft);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+        <div><div class="tt">메타 배정률 하락 원인 점검</div><div class="ts">박주황 · 중복·연락불가 16건 (예시)</div></div>
+        <div class="right"><button class="link-btn" data-goto="chat">AI 대화 →</button></div>
+      </div>
+      <div class="task">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+        <div><div class="tt">블로그 자동화 초안 검수 대기</div><div class="ts">콘텐츠 AI 대화에서 생성 · 검수대기 상태로 검수함에 적재됨</div></div>
+        <div class="right"><button class="link-btn" data-goto="content">검수함 →</button></div>
+      </div>
+      <div class="task">
+        <div class="ic" style="background:var(--violet-soft);color:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <div><div class="tt">영업정산 확인 대기 4건</div><div class="ts">김찬우 과장 · 기존 화면에서 확인</div></div>
+        <div class="right"><button class="link-btn" data-goto="sales">열기 →</button></div>
+      </div>
+      <div class="task">
+        <div class="ic" style="background:var(--red-soft);color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V9l5 3V9l5 3V4h6v16"/></svg></div>
+        <div><div class="tt">제작 청구 차액 검토</div><div class="ts">이만철 차장 · 차액 +60,000원 (예시)</div></div>
+        <div class="right"><button class="link-btn" data-goto="manufacturing">대조 →</button></div>
+      </div>
+      <div class="task">
+        <div class="ic" style="background:var(--green-soft);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div><div class="tt">시공 단가표·장비대 양식 회신</div><div class="ts">김종호 대리 · 요구사항 수집 중</div></div>
+        <div class="right"><button class="link-btn" data-goto="construction">보기 →</button></div>
+      </div>
+    </div>
+  </div>
+
+  <details class="memo">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>화면 구성 메모 · 통합 홈<span class="tag">기획 메모</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="memo-body">
+      <div><h4>목적</h4><ul><li>팀마다 흩어진 업무의 진입점을 한 화면으로 모음</li><li>오늘 처리할 업무와 담당자를 한눈에 확인</li></ul></div>
+      <div><h4>주요 컴포넌트</h4><ul><li>오늘의 처리 현황 KPI 4종 (광고비·유효 DB·검수 대기·정산 확인)</li><li>파트별 메뉴 카드 + 담당자·상태 칩</li><li>오늘 확인할 업무 큐 (담당자별 우선 항목)</li></ul></div>
+      <div><h4>데이터 출처</h4><ul><li>광고비: 광고 API / 유효 DB: 관리시스템 API</li><li>검수 대기: 콘텐츠 검수함 / 정산 확인: 영업정산 연결 상태</li><li>갱신 시각과 동기화 실패 여부 표시</li></ul></div>
+      <div><h4>검수 포인트</h4><ul><li>메뉴별 책임자와 운영 상태가 함께 표시되는가</li><li>영업정산은 기존 사이트로 이동하고 권한은 기존 화면에서 검증</li><li>역할별 데이터 접근 범위 적용 여부</li><li>콘텐츠 AI 대화는 박주황·이준호 팀장 계정에만 메뉴 노출</li></ul></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2) 마케팅 AI -->
+<!-- ============================================================ -->
+<section class="page" id="page-marketing">
+  <div class="page-head">
+    <div>
+      <h1>마케팅 AI · 광고 성과</h1>
+      <p class="desc">광고 지출부터 계약금 입금까지. 광고 API와 관리시스템 API를 연결해 집계합니다. 최근 7일 · 예시 수치</p>
+    </div>
+    <div class="actions">
+      <span class="owner">담당 <b>박주황 팀장 · 이준호 팀장</b></span>
+      <div class="seg" id="periodSeg">
+        <button>오늘</button><button class="on">최근 7일</button><button>최근 30일</button>
+      </div>
+      <button class="btn btn-primary" data-goto="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>마케팅 AI에게 질문</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid c5">
+    <div class="kpi"><div class="lb">광고비</div><div class="vl num">582<small>만 원</small></div><div class="src">매체별 지출 합계</div></div>
+    <div class="kpi green"><div class="lb">유효 DB</div><div class="vl num">210<small>건</small></div><div class="src">중복 제외 · DB당 27,714원</div></div>
+    <div class="kpi"><div class="lb">정상 배정</div><div class="vl num">158<small>건</small></div><div class="src">배정률 <b class="num">75.2%</b></div></div>
+    <div class="kpi violet"><div class="lb">방문상담</div><div class="vl num">42<small>건</small></div><div class="src">배정 대비 <b class="num">26.6%</b></div></div>
+    <div class="kpi amber"><div class="lb">계약금 입금</div><div class="vl num">12<small>건</small></div><div class="src">상담 대비 <b class="num">28.6%</b></div></div>
+  </div>
+
+  <div class="grid-main">
+    <div class="stack">
+      <div class="card card-pad">
+        <div class="card-head">
+          <div><h2>유입 이후 전환 퍼널</h2><p class="sub">유효 DB 유입일 기준 · 중복·취소·재배정 제외 (예시)</p></div>
+          <div class="right"><span class="chip blue">전환 기준: 유입일</span></div>
+        </div>
+        <div class="funnel">
+          <div class="f-row"><div class="fl">유효 DB</div><div class="f-bar"><div class="f-fill" style="width:100%">210건</div></div><div class="fv">광고비 <b class="num">582만 원</b></div></div>
+          <div class="f-row"><div class="fl">정상 배정</div><div class="f-bar"><div class="f-fill" style="width:75.2%;background:linear-gradient(90deg,#3D5BD6,#6B86E6)">158건</div></div><div class="fv">배정률 <b class="num">75.2%</b> <span class="delta down num">-2.1%p</span></div></div>
+          <div class="f-row"><div class="fl">방문상담</div><div class="f-bar"><div class="f-fill" style="width:20%;background:linear-gradient(90deg,#6D4BD8,#8F6FE8)">42건</div></div><div class="fv">배정 대비 <b class="num">26.6%</b></div></div>
+          <div class="f-row"><div class="fl">계약금 입금</div><div class="f-bar"><div class="f-fill" style="width:9%;background:linear-gradient(90deg,#0E9F6E,#2BBD8C)">12건</div></div><div class="fv">상담 대비 <b class="num">28.6%</b> · DB 대비 <b class="num">5.7%</b></div></div>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div class="card-head">
+          <div><h2>매체별 성과</h2><p class="sub">최근 7일 · 예시 수치. 소재 ID가 DB까지 이어지는 범위에서 비교하고, 누락 유입은 미분류로 표기합니다.</p></div>
+          <div class="right"><button class="btn btn-ghost" data-toast="실제 구축 시 매체 → 캠페인 → 소재 단위까지 드릴다운됩니다.">캠페인별 보기</button></div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>매체</th><th>광고비</th><th>유효 DB</th><th>DB 단가</th><th>정상 배정</th><th>배정률</th><th>방문상담</th><th>계약금</th></tr></thead>
+            <tbody>
+              <tr><td>메타<span class="mini">프로모션·메인 소재</span></td><td class="num">1,860,000원</td><td class="num">68건</td><td class="num">27,353원</td><td class="num">44건</td><td class="num">64.7%<div class="bar-mini"><i style="width:64.7%;background:var(--red)"></i></div></td><td class="num">13건</td><td class="num">4건</td></tr>
+              <tr><td>파워링크<span class="mini">네이버 검색광고</span></td><td class="num">1,540,000원</td><td class="num">52건</td><td class="num">29,615원</td><td class="num">42건</td><td class="num">80.8%<div class="bar-mini"><i style="width:80.8%"></i></div></td><td class="num">11건</td><td class="num">3건</td></tr>
+              <tr><td>구글 검색<span class="mini">검색 캠페인</span></td><td class="num">920,000원</td><td class="num">34건</td><td class="num">27,059원</td><td class="num">27건</td><td class="num">79.4%<div class="bar-mini"><i style="width:79.4%"></i></div></td><td class="num">7건</td><td class="num">2건</td></tr>
+              <tr><td>당근<span class="mini">지역 타깃</span></td><td class="num">780,000원</td><td class="num">29건</td><td class="num">26,897원</td><td class="num">21건</td><td class="num">72.4%<div class="bar-mini"><i style="width:72.4%"></i></div></td><td class="num">5건</td><td class="num">1건</td></tr>
+              <tr><td>브랜드검색<span class="mini">모바일 중심</span></td><td class="num">720,000원</td><td class="num">27건</td><td class="num">26,667원</td><td class="num">24건</td><td class="num">88.9%<div class="bar-mini"><i style="width:88.9%;background:var(--green)"></i></div></td><td class="num">6건</td><td class="num">2건</td></tr>
+              <tr class="total"><td>합계</td><td class="num">5,820,000원</td><td class="num">210건</td><td class="num">27,714원</td><td class="num">158건</td><td class="num">75.2%</td><td class="num">42건</td><td class="num">12건</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card card-pad ai-card">
+        <div class="card-head">
+          <div>
+            <span class="ai-tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>AI 운영 브리핑</span>
+            <h2 style="margin-top:10px">배정률 하락 원인 점검</h2>
+            <p class="sub">최근 7일 · 예시 데이터 기준</p>
+          </div>
+        </div>
+        <p class="brief">전체 배정률은 <b>75.2%</b>로 전주 대비 하락했고, 하락분 대부분이 <b>메타(64.7%)</b>에서 발생했습니다. 유효 DB 단가만 보면 메타가 나쁘지 않아, 단가와 배정률을 함께 봐야 합니다.</p>
+        <ul class="ai-points">
+          <li>메타 중복·연락불가 16건이 특정 캠페인에 집중됐는지 확인</li>
+          <li>최근 캠페인 유입의 중복·연락불가 비중을 소재별로 비교</li>
+          <li>배정률이 높은 브랜드검색(88.9%)과 유입 경로 차이 점검</li>
+        </ul>
+        <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">
+          <button class="btn" data-goto="chat">근거 보기 → 매체별 DB·배정 상세</button>
+        </div>
+        <p class="sub" style="margin-top:13px">AI는 원인 후보·카피·테스트안을 제안합니다. 광고 변경은 마케팅 담당자가 승인합니다.</p>
+      </div>
+
+      <div class="card card-pad">
+        <div class="card-head"><div><h2>데이터 정합성</h2><p class="sub">원본 시스템과의 대조 상태 (예시)</p></div></div>
+        <div class="task"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div><div class="tt">광고대시보드 지출 일치</div><div class="ts">매체·캠페인·소재 단위 · 09:10 동기화</div></div><div class="right"><span class="st done">정상</span></div></div>
+        <div class="task"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div><div class="tt">관리시스템 DB 원장 일치</div><div class="ts">유효 DB·배정·상담·입금 상태 기준</div></div><div class="right"><span class="st done">정상</span></div></div>
+        <div class="task"><div class="ic" style="background:var(--amber-soft);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><div><div class="tt">UTM 미분류 유입</div><div class="ts">소재 ID가 이어지지 않는 유입은 미분류 표기</div></div><div class="right"><span class="st wait">확인 중</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <details class="memo">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>화면 구성 메모 · 마케팅 AI<span class="tag">기획 메모</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="memo-body">
+      <div><h4>목적</h4><ul><li>광고비가 실제 계약으로 이어졌는지 한 화면에서 확인</li><li>변동 원인과 다음 액션을 AI 브리핑으로 제안</li></ul></div>
+      <div><h4>주요 컴포넌트</h4><ul><li>퍼널 KPI 5종 + 유입 이후 전환 퍼널 차트</li><li>매체별 표 (광고비·유효 DB·DB 단가·배정률·상담·계약금)</li><li>AI 운영 브리핑 카드 + 데이터 정합성 상태</li></ul></div>
+      <div><h4>데이터 출처</h4><ul><li>광고대시보드: 지출·매체·캠페인·소재</li><li>관리시스템: 유효 DB·배정·상담·입금</li><li>공통 집계: 원본 ID·UTM·상태 기준 정합성 검증</li></ul></div>
+      <div><h4>검수 포인트</h4><ul><li>선택 날짜의 광고비·유효 DB·정상 배정·입금 건수를 원장과 대조</li><li>유입일·발생일 기준을 화면에 명시</li><li>광고비·DB가 늦게 들어오는 구간은 이상 징후 판단에서 제외 후 재집계</li><li>AI 제안과 실제 광고 변경 승인 주체 분리</li><li>성과 질문은 마케팅 AI 대화, 콘텐츠 제작 명령은 콘텐츠 AI 대화로 분리</li></ul></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3) AI 대화 -->
+<!-- ============================================================ -->
+<section class="page" id="page-chat">
+  <div class="page-head">
+    <div>
+      <h1>마케팅 AI 대화</h1>
+      <p class="desc">광고 성과 분석 전용 대화입니다. 배정률·CPL·소재 성과처럼 숫자에 대한 질문만 다루고, 보고 있던 기간·매체 필터가 그대로 전달됩니다. 콘텐츠 제작·발행 명령은 콘텐츠 AI 대화에서 합니다.</p>
+    </div>
+    <div class="actions">
+      <span class="owner">성과 분석 전용</span><span class="owner">컨텍스트 <b>최근 7일 · 메타</b></span>
+      <button class="btn btn-ghost" data-goto="marketing">성과 화면으로</button>
+    </div>
+  </div>
+
+  <div class="chat-layout">
+    <div class="stack">
+      <div class="card card-pad">
+        <div class="card-head">
+          <div><h2>성과 분석</h2><p class="sub">최근 7일 · 메타 · 예시 데이터</p></div>
+          <div class="right"><span class="chip blue">필터 전달됨</span></div>
+        </div>
+        <div class="kpi-grid" style="grid-template-columns:1fr 1fr;margin-bottom:18px">
+          <div class="kpi green" style="box-shadow:none"><div class="lb">유효 DB</div><div class="vl num">68<small>건</small></div><div class="src">예시 데이터</div></div>
+          <div class="kpi" style="box-shadow:none"><div class="lb">정상 배정</div><div class="vl num">44<small>건</small></div><div class="src">배정률 <b class="num">64.7%</b></div></div>
+        </div>
+        <h3 style="font-size:13.5px;font-weight:800;margin-bottom:13px">메타 유효 DB 분포</h3>
+        <div class="dist">
+          <div class="dist-row"><div class="dl">정상 배정</div><div class="dist-bar"><i style="width:64.7%;background:var(--blue)"></i></div><div class="dv num">44건</div></div>
+          <div class="dist-row"><div class="dl">중복·연락불가</div><div class="dist-bar"><i style="width:23.5%;background:var(--red)"></i></div><div class="dv num">16건</div></div>
+          <div class="dist-row"><div class="dl">기타·확인 중</div><div class="dist-bar"><i style="width:11.8%;background:#C3CADF"></i></div><div class="dv num">8건</div></div>
+        </div>
+        <div class="notice blue" style="margin-top:18px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <div>근거 데이터가 부족하면 AI가 단정하지 않고, 확인에 필요한 항목을 안내합니다. 블로그·공홈·지점·유튜브 콘텐츠 제작과 자동화 발행 명령은 권한이 제한된 <b>콘텐츠 AI 대화</b>에서 처리합니다.<br><button class="link-btn" data-goto="content-chat">콘텐츠 AI 대화로 이동 →</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card chat-card">
+      <div class="chat-head">
+        <div class="ai-ava"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></div>
+        <div><div class="t">이음 마케팅 AI</div><div class="s">최근 7일 · 메타 필터 적용 중 · 예시 답변</div></div>
+        <div style="margin-left:auto"><span class="st info">근거 기반 답변</span></div>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="msg me">이번 주 메타 배정률이 왜 내려갔어?</div>
+        <div class="msg ai">
+          정상 배정률이 <b>72.1% → 64.7% (−7.4%p)</b>로 내려갔습니다. 유효 DB 68건 중 <b>중복·연락불가 16건</b>이 확인돼, 이 비중이 늘어난 것이 주된 원인 후보예요. 캠페인별 분포를 비교하면 어느 캠페인에서 집중됐는지 확인할 수 있습니다.
+          <div class="src-line">
+            <button class="link-btn" data-evidence>근거 보기 ↗</button>
+            <span class="from">관리시스템 집계 · 최근 7일 · 예시</span>
+          </div>
+          <div class="evidence">
+            <b>근거 수치 (예시)</b><br>
+            · 메타 유효 DB 68건 = 정상 배정 44 + 중복·연락불가 16 + 기타·확인 중 8<br>
+            · 배정률 44 ÷ 68 = 64.7% (전주 72.1%, −7.4%p)<br>
+            · 전환 기준: 유입일, 중복·취소·재배정 제외<br>
+            · 광고비 186만 원, DB 단가 27,353원 (광고 API)
+          </div>
+        </div>
+      </div>
+      <div class="chat-chips">
+        <button data-ask="campaign">캠페인별 비교</button>
+        <button data-ask="cpl">CPL이 오른 매체</button>
+        <button data-ask="creative">소재별 성과 비교</button>
+      </div>
+      <form class="chat-input" id="chatForm">
+        <input id="chatText" type="text" placeholder="배정률·CPL·소재 성과에 대해 질문해 보세요" autocomplete="off" />
+        <button class="btn btn-primary" type="submit">전송</button>
+      </form>
+    </div>
+  </div>
+
+  <details class="memo">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>화면 구성 메모 · 마케팅 AI 대화<span class="tag">기획 메모</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="memo-body">
+      <div><h4>목적</h4><ul><li>성과 화면을 보던 맥락 그대로 질문하고 근거와 함께 답변받기</li><li>콘텐츠 제작·발행 명령은 콘텐츠 AI 대화로 분리해 성과 분석에만 집중</li></ul></div>
+      <div><h4>주요 컴포넌트</h4><ul><li>좌측 성과 패널 (필터·KPI·분포 차트)</li><li>우측 대화 패널 + 예시 질문 칩 + 근거 보기</li><li>답변마다 출처·기간·집계 기준 표기</li></ul></div>
+      <div><h4>데이터 출처</h4><ul><li>관리시스템 집계 (유효 DB·배정 상태)</li><li>광고 API (지출·캠페인·소재)</li><li>고객 개인정보·정산 원본은 AI 입력 최소화</li></ul></div>
+      <div><h4>검수 포인트</h4><ul><li>기간·매체 필터가 대화 컨텍스트로 정확히 전달되는가</li><li>근거 부족 시 단정 대신 확인 항목을 안내하는가</li><li>콘텐츠 제작·발행 명령이 들어오면 콘텐츠 AI 대화로 안내하는가</li></ul></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3-2) 콘텐츠 AI 대화 (권한 제한) -->
+<!-- ============================================================ -->
+<section class="page" id="page-content-chat">
+  <div class="page-head">
+    <div>
+      <h1>콘텐츠 AI 대화</h1>
+      <p class="desc">채널별 콘텐츠 제작·자동화 발행 명령 전용 대화입니다. 명령하면 AI가 초안을 만들어 <b>검수대기 상태로 콘텐츠 검수함</b>에 넣고, 실제 발행은 담당자가 검수함에서 검수 후 발행 버튼을 눌러야 실행됩니다.</p>
+    </div>
+    <div class="actions">
+      <span class="owner">담당 <b>이준호 팀장</b> · AI 자동화 콘텐츠자산 프로젝트</span>
+      <button class="btn btn-ghost" data-goto="content">콘텐츠 검수함으로</button>
+    </div>
+  </div>
+
+  <div class="perm-banner">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <div><b>박주황 팀장 · 이준호 팀장만 접근할 수 있는 화면입니다.</b> 이준호 팀장이 AI 자동화 콘텐츠자산 프로젝트 담당이라, 콘텐츠 제작 명령과 자동화 초안 생성은 두 분 계정에만 메뉴가 노출됩니다. 광고 성과 질문은 마케팅 AI 대화에서 합니다.</div>
+  </div>
+
+  <div class="chat-layout">
+    <div class="stack">
+      <div class="card card-pad">
+        <div class="card-head">
+          <div><h2>자동화 발행 파이프라인</h2><p class="sub">명령부터 공개 URL 확인까지 한 흐름으로 닫힙니다</p></div>
+        </div>
+        <div class="steps">
+          <div class="step done"><div class="sd">✓</div><div><div class="st-t">명령 접수</div><div class="st-s">“블로그 자동화 발행해줘”처럼 채널을 지정해 명령</div></div></div>
+          <div class="step done"><div class="sd">✓</div><div><div class="st-t">AI 채널별 초안 생성</div><div class="st-s">공홈·지점·블로그·유튜브 규격에 맞춰 원고·제목·이미지 구성</div></div></div>
+          <div class="step doing"><div class="sd">3</div><div><div class="st-t">검수대기 상태로 검수함 적재</div><div class="st-s">이 단계에서는 아직 발행되지 않음 · ‘AI 자동화 초안’ 배지 표시</div></div></div>
+          <div class="step todo"><div class="sd">4</div><div><div class="st-t">담당자 검수 · 발행 버튼</div><div class="st-s">대상 채널·지점을 확인하고 ‘검수완료 및 발행’ 클릭</div></div></div>
+          <div class="step todo"><div class="sd">5</div><div><div class="st-t">채널 발행 · 공개 URL 확인</div><div class="st-s">API 발행 또는 반자동 게시 후 URL·게시물 ID·실패 이력 기록</div></div></div>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div class="card-head">
+          <div><h2>채널별 발행 방식</h2><p class="sub">채널마다 API 연동 방식이 다릅니다</p></div>
+        </div>
+        <div class="task"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div><div class="tt">공홈 · 지점사이트</div><div class="ts">게시 API 연동 · 같은 검수함에서 대상 지점 선택해 발행, 동시 발행 가능</div></div><div class="right"><span class="st info">API 자동 발행</span></div></div>
+        <div class="task"><div class="ic" style="background:var(--red-soft);color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></div><div><div class="tt">유튜브</div><div class="ts">채널 권한 연동 · 영상·제목·설명 검수 후 업로드, 공개/예약 상태 확인</div></div><div class="right"><span class="st info">API 자동 업로드</span></div></div>
+        <div class="task"><div class="ic" style="background:#E3F4E5;color:#1E9E4A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div><div class="tt">네이버 블로그</div><div class="ts">공개 글쓰기 API 종료 · 원고·이미지 준비 후 담당자 게시 + URL 입력</div></div><div class="right"><span class="st manual">반자동 발행</span></div></div>
+      </div>
+    </div>
+
+    <div class="card chat-card">
+      <div class="chat-head">
+        <div class="ai-ava" style="background:linear-gradient(140deg,var(--violet),#8F6FE8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+        <div><div class="t">이음 콘텐츠 AI</div><div class="s">초안 생성 → 검수대기 적재 · 발행은 담당자 승인 후</div></div>
+        <div style="margin-left:auto"><span class="chip violet">권한 제한 · 2명만 접근</span></div>
+      </div>
+      <div class="chat-body" id="cChatBody">
+        <div class="msg me">블로그 자동화 발행해줘</div>
+        <div class="msg ai">
+          블로그용 초안을 만들었고, <b>검수대기 상태로 콘텐츠 검수함에 넣었습니다.</b> 아직 발행된 상태가 아니에요. 네이버 블로그는 자동 발행 API가 없어서, 담당자가 검수함에서 원고를 확인한 뒤 게시하고 URL을 입력하면 완료 처리됩니다.
+          <div class="draft-card">
+            <div class="dt">결로·외풍 점검 방법<span class="ai-badge">AI 자동화 초안</span></div>
+            대상 채널 <b>네이버 블로그</b> · 상태 <b>검수 대기</b> · 발행 방식 <b>반자동 (담당자 게시 + URL 입력)</b>
+          </div>
+          <div class="src-line">
+            <button class="link-btn" data-open-item="naver">검수함에서 확인하기 →</button>
+            <span class="from">AI 초안 → 검수대기 → 담당자 검수 → 발행</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat-chips">
+        <button data-cmd="home" data-command="공홈 시공사례 자동화 발행해줘">공홈 시공사례 발행해줘</button>
+        <button data-cmd="branch" data-command="지점사이트 시공사례 자동화 발행해줘">지점사이트 발행해줘</button>
+        <button data-cmd="blog" data-command="블로그 자동화 발행해줘">블로그 자동화 발행해줘</button>
+        <button data-cmd="youtube" data-command="유튜브 숏츠 자동화 발행해줘">유튜브 숏츠 발행해줘</button>
+      </div>
+      <form class="chat-input" id="cChatForm">
+        <input id="cChatText" type="text" placeholder="예: 서울지점 시공사례 자동화 발행해줘" autocomplete="off" />
+        <button class="btn btn-primary" type="submit" style="background:var(--violet)">명령</button>
+      </form>
+    </div>
+  </div>
+
+  <details class="memo">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>화면 구성 메모 · 콘텐츠 AI 대화<span class="tag">기획 메모</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="memo-body">
+      <div><h4>목적</h4><ul><li>채널별 콘텐츠 제작·자동화 발행 명령을 한 대화에서 처리</li><li>AI 초안은 바로 발행하지 않고 검수대기 상태로 검수함에 적재</li></ul></div>
+      <div><h4>주요 컴포넌트</h4><ul><li>권한 배너 (박주황·이준호 팀장만 접근)</li><li>자동화 발행 파이프라인 스테퍼 + 채널별 발행 방식 카드</li><li>명령 대화 + 채널별 명령 칩 + 검수함 이동 버튼</li></ul></div>
+      <div><h4>데이터 출처</h4><ul><li>시공사례·사진·후기 원본, 채널별 템플릿·규격</li><li>공홈·지점 게시 API, 유튜브 채널 권한 (연동 가정)</li><li>네이버 블로그는 원고 준비 후 담당자 게시 + URL 입력</li></ul></div>
+      <div><h4>검수 포인트</h4><ul><li>두 팀장 외 계정에는 메뉴 자체가 노출되지 않는가</li><li>명령 시 초안이 검수대기로 적재되고 발행은 되지 않는가</li><li>성과 질문은 마케팅 AI 대화로 분리되는가</li><li>채널·지점 지정 명령이 대상 설정에 정확히 반영되는가</li></ul></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4) 콘텐츠 검수함 -->
+<!-- ============================================================ -->
+<section class="page" id="page-content">
+  <div class="page-head">
+    <div>
+      <h1>콘텐츠 검수함</h1>
+      <p class="desc">AI가 채널별 규격으로 만든 자동화 초안이 검수대기 상태로 들어옵니다. 담당자가 검수 후 발행 버튼을 눌러야 실제 채널에 올라가고, 공개 URL 확인까지 끝나야 완료입니다.</p>
+    </div>
+    <div class="actions">
+      <span class="owner">담당 <b>박주황 팀장 · 이준호 팀장</b> · 발행 승인</span>
+      <button class="btn btn-soft" data-goto="content-chat">콘텐츠 AI 대화에서 초안 요청</button>
+    </div>
+  </div>
+
+  <div class="review-layout">
+    <div class="card card-pad">
+      <div class="card-head">
+        <div><h2>채널별 검수 목록</h2><p class="sub">검수 대기 <b class="num" data-review-count>8</b>건 · 항목을 선택하면 오른쪽 미리보기가 바뀝니다 (예시)</p></div>
+        <div class="right">
+          <div class="seg" id="channelSeg">
+            <button class="on" data-filter="all">전체</button><button data-filter="home">공홈</button><button data-filter="branch">지점사이트</button><button data-filter="blog">블로그</button><button data-filter="youtube">유튜브</button>
+          </div>
+        </div>
+      </div>
+      <div id="queueList">
+        <button class="queue-item sel" data-item="daejeon" data-channel="home">
+          <span class="ch home">공홈</span>
+          <div><div class="qt">대전 34평 창호교체 시공사례<span class="ai-badge">AI 자동화 초안</span></div><div class="qs">시공 전/후 사진 · 원데이 직영 후기 · API 자동 발행</div></div>
+          <div class="qr"><span class="st wait" data-status>검수 대기</span><span class="when">오늘 08:40 초안</span></div>
+        </button>
+        <button class="queue-item" data-item="incheon" data-channel="home">
+          <span class="ch home">공홈</span>
+          <div><div class="qt">인천 송도 28평 이중창 교체 사례<span class="ai-badge">AI 자동화 초안</span></div><div class="qs">결로 개선 후기 · 사진 공개 동의 확인 필요 · API 자동 발행</div></div>
+          <div class="qr"><span class="st wait" data-status>검수 대기</span><span class="when">어제 17:20 초안</span></div>
+        </button>
+        <button class="queue-item" data-item="seoul" data-channel="branch">
+          <span class="ch branch">서울지점</span>
+          <div><div class="qt">용산구 창호 교체 전 체크<span class="ai-badge">AI 자동화 초안</span></div><div class="qs">API 자동 발행 완료 · 공개 URL 기록됨</div></div>
+          <div class="qr"><span class="st done" data-status>발행 완료</span><span class="when">어제 15:02 게시</span></div>
+        </button>
+        <button class="queue-item" data-item="naver" data-channel="blog">
+          <span class="ch blog">블로그</span>
+          <div><div class="qt">결로·외풍 점검 방법<span class="ai-badge">AI 자동화 초안</span></div><div class="qs">원고·이미지 준비 완료 · 반자동 (담당자 게시 후 URL 입력)</div></div>
+          <div class="qr"><span class="st wait" data-status>검수 대기</span><span class="when">원고 준비 완료</span></div>
+        </button>
+        <button class="queue-item" data-item="youtube" data-channel="youtube">
+          <span class="ch youtube">유튜브</span>
+          <div><div class="qt">창호 교체 전후 30초<span class="ai-badge">AI 자동화 초안</span></div><div class="qs">숏츠 영상·제목·설명 초안 · API 자동 업로드</div></div>
+          <div class="qr"><span class="st wait" data-status>검수 대기</span><span class="when">업로드 전 검수</span></div>
+        </button>
+        <button class="queue-item" data-item="branch2" data-channel="branch">
+          <span class="ch branch">2호지점</span>
+          <div><div class="qt">겨울철 외풍 차단 시공 사례<span class="ai-badge">AI 자동화 초안</span></div><div class="qs">공통 템플릿 · 대상 지점 선택 · API 자동 발행</div></div>
+          <div class="qr"><span class="st wait" data-status>검수 대기</span><span class="when">어제 11:15 초안</span></div>
+        </button>
+        <button class="queue-item" data-item="suwon" data-channel="home">
+          <span class="ch home">공홈</span>
+          <div><div class="qt">수원 영통 32평 단창→이중창 교체 후기<span class="ai-badge">AI 자동화 초안</span></div><div class="qs">소음 차단 후기 · 금액 공개 범위 확인 필요 · API 자동 발행</div></div>
+          <div class="qr"><span class="st wait" data-status>검수 대기</span><span class="when">어제 10:02 초안</span></div>
+        </button>
+        <button class="queue-item" data-item="branch1" data-channel="branch">
+          <span class="ch branch">1호지점</span>
+          <div><div class="qt">베란다 확장부 단열 시공 사례<span class="ai-badge">AI 자동화 초안</span></div><div class="qs">사진 구성 확인 · API 자동 발행</div></div>
+          <div class="qr"><span class="st wait" data-status>검수 대기</span><span class="when">그제 16:44 초안</span></div>
+        </button>
+        <button class="queue-item" data-item="branch3" data-channel="branch">
+          <span class="ch branch">3호지점</span>
+          <div><div class="qt">노후 아파트 창호 교체 체크리스트<span class="ai-badge">AI 자동화 초안</span></div><div class="qs">정보글 · 공통 템플릿 · API 자동 발행</div></div>
+          <div class="qr"><span class="st wait" data-status>검수 대기</span><span class="when">그제 14:30 초안</span></div>
+        </button>
+        <button class="queue-item" data-item="gwangju" data-channel="home">
+          <span class="ch home">공홈</span>
+          <div><div class="qt">광주 30평 창호교체 시공사례<span class="ai-badge">AI 자동화 초안</span></div><div class="qs">API 응답 오류로 게시 중단 · 재시도 시 중복 게시 방지 키 적용</div></div>
+          <div class="qr"><span class="st fail" data-status>발행 실패</span><span class="when">오늘 09:02 발행 실패</span></div>
+        </button>
+      </div>
+      <div class="notice amber" style="margin-top:6px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <div>채널마다 처리 방식이 다릅니다. <b>공홈·지점사이트·유튜브</b>는 승인 후 채널 API로 자동 발행·업로드하고, <b>네이버 블로그</b>는 공개 글쓰기 API 종료로 원고 준비 후 담당자 게시 + URL 입력으로 완료합니다. 발행 실패 건은 실패 사유와 함께 표시되며, 재시도 시 중복 게시를 방지합니다.</div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card card-pad">
+        <div class="card-head">
+          <div><h2 id="pvHeadTitle">채널 미리보기</h2><p class="sub" id="pvChannelSub">공식 홈페이지 · 시공사례 (예시)</p></div>
+          <div class="right"><span class="st wait" id="pvStatus">검수 대기</span></div>
+        </div>
+        <div class="browser">
+          <div class="browser-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="url" id="pvUrl">ieumwindow.kr/cases/daejeon-34pyeong (발행 전 미리보기)</div>
+          </div>
+          <div class="preview-body">
+            <div class="pv-tag" id="pvTag">공홈 · 시공사례</div>
+            <h3 id="pvTitle">대전 34평 창호교체, 하루 만에 끝낸 원데이 시공</h3>
+            <div class="pv-meta" id="pvMeta">대전 · 34평 · 이중창 교체 · 원데이 직영 후기</div>
+            <div class="before-after">
+              <div class="ba">
+                <div class="scene before">
+                  <svg viewBox="0 0 200 118" preserveAspectRatio="none" aria-hidden="true">
+                    <rect x="38" y="14" width="124" height="90" rx="3" fill="#E8EAF0" stroke="#8A91A6" stroke-width="3"/>
+                    <line x1="100" y1="14" x2="100" y2="104" stroke="#8A91A6" stroke-width="3"/>
+                    <path d="M48 90 L78 34 M62 96 L92 40" stroke="#B9BECB" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M118 96 q6-14 0-26 q-6-12 2-24" stroke="#9AA3B8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="cap">시공 전 <span>외풍·결로</span></div>
+              </div>
+              <div class="ba">
+                <div class="scene after">
+                  <svg viewBox="0 0 200 118" preserveAspectRatio="none" aria-hidden="true">
+                    <rect x="38" y="14" width="124" height="90" rx="3" fill="#F4F9FF" stroke="#2A47BF" stroke-width="3"/>
+                    <line x1="100" y1="14" x2="100" y2="104" stroke="#2A47BF" stroke-width="3"/>
+                    <circle cx="136" cy="36" r="11" fill="#FFD98A"/>
+                    <path d="M48 92 L84 30 M64 98 L100 36" stroke="#C9D9FA" stroke-width="6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="cap">시공 후 <span>이중창 교체</span></div>
+              </div>
+            </div>
+            <p class="pv-text" id="pvText">겨울마다 창가 외풍과 결로로 고생하던 대전 34평 아파트. 기존 창을 철거하고 이중창으로 교체해 하루 만에 시공을 마쳤고, 시공 후 실내 온도 유지와 소음 차단이 눈에 띄게 좋아졌다는 후기입니다. (예시 원고)</p>
+            <div class="pv-checks">
+              <span class="chip green">사진 공개 동의 확인</span>
+              <span class="chip">주소·금액 공개 범위 확인</span>
+              <span class="chip blue">채널 규격·공개 범위 확인</span>
+            </div>
+          </div>
+        </div>
+
+                <div class="target-box">
+          <div class="tb-title">발행 대상 설정</div>
+          <div class="target-row">
+            <label for="targetChannel">대상 채널</label>
+            <select class="select" id="targetChannel">
+              <option value="home">공홈</option>
+              <option value="branch">지점사이트</option>
+              <option value="blog">네이버 블로그</option>
+              <option value="youtube">유튜브</option>
+            </select>
+            <label for="targetBranch">대상 지점</label>
+            <select class="select" id="targetBranch">
+              <option>서울지점</option>
+              <option>1호지점</option>
+              <option>2호지점</option>
+              <option>3호지점</option>
+            </select>
+            <span class="st info" id="methodChip">API 자동 발행</span>
+          </div>
+          <p class="method-desc" id="methodDesc"></p>
+        </div>
+
+<div class="publish-box">
+          <div class="steps" id="publishSteps">
+            <div class="step done"><div class="sd">✓</div><div><div class="st-t">AI 초안 준비</div><div class="st-s">원고·사진 구성 완료</div></div></div>
+            <div class="step doing" data-step="approve"><div class="sd">2</div><div><div class="st-t">담당자 검수·승인</div><div class="st-s">아래 버튼을 눌러야 발행이 실행됩니다</div></div></div>
+            <div class="step todo" data-step="publish"><div class="sd">3</div><div><div class="st-t" id="stepPublishTitle">실제 게시 (API)</div><div class="st-s" id="stepPublishSub">게시 API로 등록 · 중복 게시 방지</div></div></div>
+            <div class="step todo" data-step="url"><div class="sd">4</div><div><div class="st-t" id="stepUrlTitle">공개 URL 확인</div><div class="st-s" id="stepUrlSub">승인본·게시물 ID·URL·시간 기록</div></div></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">
+            <button class="btn btn-green" id="publishBtn" style="flex:1;justify-content:center;padding:12px 16px;font-size:14.5px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span id="publishBtnText">검수완료 및 발행</span>
+            </button>
+            <button class="btn btn-ghost" data-toast="수정 요청은 AI 초안으로 되돌아가며, 수정·비공개 상태는 기존 게시글에 반영됩니다.">수정 요청</button>
+          </div>
+                    <div class="manual-url" id="manualUrlBox" style="display:none">
+            <input id="manualUrlInput" type="url" placeholder="게시한 블로그 공개 URL을 입력하세요" autocomplete="off" />
+            <button class="btn btn-green" id="manualUrlBtn">URL 입력 · 완료 처리</button>
+          </div>
+<p class="sub" style="margin-top:11px" id="publishNote">공개 URL 확인까지가 검수 범위입니다. 실패 시 실패 상태로 표시하고, 재시도 중 중복 게시를 방지합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <details class="memo">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>화면 구성 메모 · 콘텐츠 검수함<span class="tag">기획 메모</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="memo-body">
+      <div><h4>목적</h4><ul><li>콘텐츠 AI 대화가 만든 자동화 초안을 검수대기 상태로 받아 검수</li><li>승인본을 실제 채널에 발행하고 공개 URL까지 확인</li><li>공개 URL과 실패 이력까지 확인해 완료 처리</li></ul></div>
+      <div><h4>주요 컴포넌트</h4><ul><li>채널별 검수 목록 (채널 칩·상태·초안 시각)</li><li>채널 미리보기 (브라우저 프레임·전/후 사진)</li><li>발행 대상 설정 (대상 채널·지점 선택 + 발행 방식 표시)</li><li>발행 단계 스테퍼 + ‘검수완료 및 발행’ 버튼</li></ul></div>
+      <div><h4>데이터 출처</h4><ul><li>AI 초안 / 담당자 원고, 시공 사진·후기 원본</li><li>공홈·지점 게시 API, 유튜브 채널 권한</li><li>네이버 블로그는 반자동 — 원고 준비 후 담당자 게시 + URL 입력</li></ul></div>
+      <div><h4>검수 포인트</h4><ul><li>승인한 공홈 사례가 실제로 게시되고 공개 URL이 열리는가</li><li>사례 사진·주소·금액의 공개 동의 범위 확인</li><li>검수완료 및 발행 → 발행 중 → 공개 URL 확인 상태 흐름 표시</li><li>발행 실패 사유 표시와 재시도 시 중복 게시 방지</li><li>AI 자동화 초안 배지로 생성 출처 구분</li><li>수정·비공개가 기존 게시글에 반영되는가</li></ul></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5) 영업정산 -->
+<!-- ============================================================ -->
+<section class="page" id="page-sales">
+  <div class="page-head">
+    <div>
+      <h1>영업정산</h1>
+      <p class="desc">기존 대시보드를 새로 만들지 않고 그대로 연결합니다. 업무 기준과 접근 권한은 김찬우 과장이 기존 화면에서 관리합니다.</p>
+    </div>
+    <div class="actions">
+      <span class="owner">담당 <b>김찬우 과장</b></span>
+      <button class="btn btn-primary" data-toast="실제 구축 시 기존 영업정산 사이트로 이동합니다. 로그인과 권한은 기존 화면에서 검증합니다.">기존 화면 열기 ↗</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="kpi amber"><div class="lb">확인 대기</div><div class="vl num">4<small>건</small></div><div class="src">화면 예시 · 기존 목록에서 확인</div></div>
+    <div class="kpi"><div class="lb">정산 확정</div><div class="vl num">12<small>건</small></div><div class="src">화면 예시</div></div>
+    <div class="kpi green"><div class="lb">지급 완료</div><div class="vl num">8<small>건</small></div><div class="src">화면 예시</div></div>
+  </div>
+
+  <div class="grid-main">
+    <div class="stack">
+      <div class="card card-pad">
+        <div class="card-head">
+          <div><h2>기존 화면 연결 개념</h2><p class="sub">통합 홈에서 진입하면 기존 영업정산 화면이 그대로 열립니다 (아래는 개념 목업 · 예시)</p></div>
+          <div class="right"><span class="chip violet">기존 사이트 연결</span></div>
+        </div>
+        <div class="browser">
+          <div class="browser-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="url">기존 영업정산 대시보드 (실제 연결 URL은 착수 시 확인)</div>
+          </div>
+          <div style="padding:18px 20px">
+            <div class="tbl-wrap" style="margin:0;padding:0">
+              <table>
+                <thead><tr><th>정산 건</th><th>계약 금액</th><th>공제·추가</th><th>지급 예정액</th><th>상태</th></tr></thead>
+                <tbody>
+                  <tr><td>S-1042<span class="mini">대전 34평 · 예시</span></td><td class="num">8,400,000원</td><td class="num">-120,000원</td><td class="num">—</td><td><span class="st wait">확인 대기</span></td></tr>
+                  <tr><td>S-1041<span class="mini">서울 용산 · 예시</span></td><td class="num">6,150,000원</td><td class="num">+50,000원</td><td class="num">—</td><td><span class="st wait">확인 대기</span></td></tr>
+                  <tr><td>S-1038<span class="mini">인천 송도 · 예시</span></td><td class="num">5,720,000원</td><td class="num">없음</td><td class="num">확정액 표시</td><td><span class="st info">정산 확정</span></td></tr>
+                  <tr><td>S-1031<span class="mini">경기 수원 · 예시</span></td><td class="num">7,030,000원</td><td class="num">-80,000원</td><td class="num">지급 완료</td><td><span class="st done">지급 완료</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sub" style="margin-top:13px">금액·공제 규칙은 기존 화면의 업무 기준을 그대로 따릅니다. 이 목업의 건·금액은 화면 설명용 예시입니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card card-pad">
+        <div class="card-head"><div><h2>1차 작업 범위</h2><p class="sub">통합 구축에서 영업정산에 대해 하는 일</p></div></div>
+        <div class="task"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><div><div class="tt">통합 홈 진입 버튼 추가</div><div class="ts">메뉴 카드와 사이드바에서 바로 진입</div></div></div>
+        <div class="task"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div><div class="tt">기존 로그인·권한 확인</div><div class="ts">담당자별 접근이 정상인지 검수</div></div></div>
+        <div class="task"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div><div class="tt">실제 연결 URL·마감 흐름 검수</div><div class="ts">현행 마감 결과와 일치하는지 확인</div></div></div>
+      </div>
+      <div class="card card-pad">
+        <div class="card-head"><div><h2>운영 담당</h2><p class="sub">김찬우 과장</p></div></div>
+        <ul style="margin:0;padding-left:17px;font-size:13.5px;line-height:1.85;color:var(--sub)">
+          <li>월별 마감 기준 관리, 예외 건 확인</li>
+          <li>기존 화면 활용과 변경 요구사항 정리</li>
+          <li>공제·추가·예외는 기존 권한과 업무 규칙 적용</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <details class="memo">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>화면 구성 메모 · 영업정산<span class="tag">기획 메모</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="memo-body">
+      <div><h4>목적</h4><ul><li>기존 영업정산 대시보드를 통합 홈에서 바로 진입하게 연결</li><li>확인 대기·확정·지급 상태를 홈에서 요약 확인</li></ul></div>
+      <div><h4>주요 컴포넌트</h4><ul><li>상태 KPI 3종 (확인 대기·정산 확정·지급 완료)</li><li>기존 화면 연결 개념 프레임 + ‘기존 화면 열기’ 버튼</li><li>1차 작업 범위와 운영 담당 카드</li></ul></div>
+      <div><h4>데이터 출처</h4><ul><li>기존 영업정산 목록·마감 화면 (원본 유지)</li><li>요약 수치는 기존 시스템에서 읽어 표시</li></ul></div>
+      <div><h4>검수 포인트</h4><ul><li>담당자별 접근 권한이 기존과 동일하게 동작하는가</li><li>공제·추가·예외 결과가 현행과 일치하는가</li><li>당월 마감 결과가 기존 마감 화면과 같은가</li><li>개발 착수 시 실제 데이터와 연결 경로 확인</li></ul></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6) 시공정산 -->
+<!-- ============================================================ -->
+<section class="page" id="page-construction">
+  <div class="page-head">
+    <div>
+      <h1>시공정산</h1>
+      <p class="desc">견적서에서 시공팀 정산서를 만듭니다. 관리시스템 견적서 API 연동 → 이음 내부 시공비 산정 → 팀별 정산서 확정·전달</p>
+    </div>
+    <div class="actions">
+      <span class="owner">담당 <b>김종호 대리</b></span>
+      <span class="chip amber" style="padding:7px 12px;font-size:12.5px">요구사항 수집 예정</span>
+    </div>
+  </div>
+
+  <div class="card card-pad" style="margin-bottom:14px">
+    <div class="flow">
+      <span class="fstep">견적 원본 (관리시스템 API)</span><span class="arr">→</span>
+      <span class="fstep">항목 확인</span><span class="arr">→</span>
+      <span class="fstep">내부 정산 확정</span><span class="arr">→</span>
+      <span class="fstep">시공팀 전달</span>
+    </div>
+  </div>
+
+  <div class="grid-main">
+    <div class="stack">
+      <div class="card card-pad">
+        <div class="card-head">
+          <div><h2>현장별 시공비 산정</h2><p class="sub">견적서 API 연동 항목과 처리 기준</p></div>
+          <div class="right"><span class="chip blue">견적서 API 연동</span></div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>산정 항목</th><th style="text-align:left">견적·정산 입력값</th><th style="text-align:left">처리 기준</th></tr></thead>
+            <tbody>
+              <tr><td>창 규격 / 기본 시공비</td><td style="text-align:left">창 사이즈·수량·단창/이중창</td><td style="text-align:left">유형별 단가 적용</td></tr>
+              <tr><td>부가시공 / 철거</td><td style="text-align:left">견적서 텍스트·수량·철거 항목</td><td style="text-align:left">담당자가 항목 확인</td></tr>
+              <tr><td>장비대</td><td style="text-align:left">장비 종류·금액·배분 기준</td><td style="text-align:left">장비대 정산서 별도</td></tr>
+              <tr><td>시공소장 / 시공팀</td><td style="text-align:left">현장 담당, 배정 팀</td><td style="text-align:left">팀별 정산서 묶음</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="notice amber" style="margin-top:16px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          <div><b>김종호 대리 회신 필요</b> · 단창/이중창 단가표, 시공소장 기준, 장비대 양식, 예외 항목 및 검수 기준이 확정돼야 산정 규칙을 만들 수 있습니다.</div>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div class="card-head"><div><h2>정산서 구성</h2><p class="sub">확정 후 출력·전달하는 문서</p></div></div>
+        <div class="task"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div><div class="tt">시공비 정산서</div><div class="ts">기본·부가시공·철거 항목</div></div><div class="right"><span class="st info">미리보기 →</span></div></div>
+        <div class="task"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div><div class="tt">장비대 정산서</div><div class="ts">장비 비용·부담 기준</div></div><div class="right"><span class="st gray">별도 양식</span></div></div>
+        <div class="task"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><div class="tt">전달 이력</div><div class="ts">확정일·담당·전달 상태 기록</div></div><div class="right"><span class="st gray">이력 관리</span></div></div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card card-pad">
+        <div class="card-head">
+          <div><h2>시공팀 정산서 미리보기</h2><p class="sub">시공팀·현장을 선택하면 정산서가 바뀝니다 (예시)</p></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap">
+          <select class="select" id="teamSelect" aria-label="시공팀·현장 선택">
+            <option value="a">시공팀 A · 대전 34평 현장</option>
+            <option value="b">시공팀 B · 인천 송도 28평 현장</option>
+            <option value="c">시공팀 C · 서울 용산 현장</option>
+          </select>
+          <span class="chip" style="align-self:center">예시 금액</span>
+        </div>
+        <div class="doc">
+          <div class="doc-head">
+            <div>
+              <h3>시공비 정산서</h3>
+              <div class="doc-meta" id="docMeta">시공팀 A · 대전 34평 창호교체 현장<br>견적서 연동 · 확정 전 미리보기</div>
+            </div>
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTg2IiBoZWlnaHQ9IjM4IiB2aWV3Qm94PSIwIDAgMTg2IDM4IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMTMzMV84OTU0KSI+CjxwYXRoIGQ9Ik0zOCAzOEgwVjBIMzhWMzhaTTEuNTE5NTMgMjcuMDg4OVYzNi40ODA1SDE4LjI0MDJWMjcuMDg4OUw5Ljg3OTg4IDIwLjgxOTNMMS41MTk1MyAyNy4wODg5Wk0xOS43NTk4IDM2LjQ4MDVIMzYuNDgwNVYxOS43NTk4SDE5Ljc1OThWMzYuNDgwNVpNMzMuNDQwNCAzMy40NDA0SDIyLjc5OThWMjIuNzk5OEgzMy40NDA0VjMzLjQ0MDRaTTI0LjMyMDMgMzEuOTE5OUgzMS45MTk5VjI0LjMyMDNIMjQuMzIwM1YzMS45MTk5Wk04LjEyNjk1IDI4LjIyODVDOC44NDk3NyAyOC4yMjg1IDkuNDQ3NzkgMjguNTAzNyA5LjkyNjc2IDI4Ljc3MjVDMTAuNDY0OCAyOS4wNzQ0IDEwLjc2NjggMjkuMzAyMSAxMS4xODM2IDI5LjQ4MjRDMTEuNTM0IDI5LjYzMzkgMTEuODUwNCAyOS42ODgyIDEyLjIxOTcgMjkuNTkyOEMxMi42MTUgMjkuNDkwNSAxMy4xNjAzIDI5LjE5MzIgMTMuOTAyMyAyOC40NTEyTDE0Ljk3NzUgMjkuNTI2NEMxNC4xMzE2IDMwLjM3MjMgMTMuMzU2OSAzMC44Njk3IDEyLjU5OTYgMzEuMDY1NEMxMS44MTY2IDMxLjI2NzcgMTEuMTQ3NSAzMS4xMjMzIDEwLjU4MDEgMzAuODc3OUMxMC4wNzg5IDMwLjY2MTEgOS41MjkxOSAzMC4yOTMxIDkuMTgyNjIgMzAuMDk4NkM4Ljc3Njk5IDI5Ljg3MSA4LjQ1NjYxIDI5Ljc0OTEgOC4xMjY5NSAyOS43NDlDNy4yNTkwMSAyOS43NDkgNi43MjE3NSAzMC4wMzM0IDYuNDA4MiAzMC4yODQyQzYuMjQ2ODUgMzAuNDEzMyA2LjEzNjg4IDMwLjU0MDEgNi4wNzAzMSAzMC42Mjg5QzYuMDM3MTkgMzAuNjczMSA2LjAxNTUxIDMwLjcwNzUgNi4wMDM5MSAzMC43MjY2QzUuOTk4MTggMzAuNzM2IDUuOTk0OCAzMC43NDIgNS45OTQxNCAzMC43NDMyTDUuOTk5MDIgMzAuNzMzNEw0LjY0MDYyIDMwLjA1MThMNC42NDM1NSAzMC4wNDQ5QzQuNjQ1IDMwLjA0MjEgNC42NDc1OCAzMC4wMzg3IDQuNjQ5NDEgMzAuMDM1MkM0LjY1MyAzMC4wMjgzIDQuNjU3MDEgMzAuMDIgNC42NjIxMSAzMC4wMTA3QzQuNjcyNzYgMjkuOTkxNCA0LjY4NzU1IDI5Ljk2NjQgNC43MDUwOCAyOS45Mzc1QzQuNzQwMDggMjkuODc5OSA0Ljc4OTEyIDI5LjgwNCA0Ljg1NDQ5IDI5LjcxNjhDNC45ODUxOCAyOS41NDI2IDUuMTgyMjcgMjkuMzE5MSA1LjQ1ODk4IDI5LjA5NzdDNi4wMjI2MSAyOC42NDY4IDYuODg5NzQgMjguMjI4NSA4LjEyNjk1IDI4LjIyODVaTTEuNTE5NTMgMjUuMTg5NUw4Ljc1ODc5IDE5Ljc1OThIMS41MTk1M1YyNS4xODk1Wk0xOC4yNDAyIDI1LjE4OTVWMTkuNzU5OEgxMS4wMDFMMTguMjQwMiAyNS4xODk1Wk0xLjUxOTUzIDE4LjI0MDJIMTguMjQwMlYxLjUxOTUzSDEuNTE5NTNWMTguMjQwMlpNMTkuNzU5OCAxOC4yNDAySDM2LjQ4MDVWMS41MTk1M0gxOS43NTk4VjE4LjI0MDJaTTkuODc5ODggNC41NjA1NUMxMi44MTc5IDQuNTYwNTUgMTUuMiA2Ljk0MTkgMTUuMjAwMiA5Ljg3OTg4QzE1LjIwMDIgMTIuODE4IDEyLjgxOCAxNS4yMDAyIDkuODc5ODggMTUuMjAwMkM2Ljk0MTc2IDE1LjIwMDIgNC41NTk1NyAxMi44MTggNC41NTk1NyA5Ljg3OTg4QzQuNTU5NzggNi45NDE5MyA2Ljk0MTg5IDQuNTYwNTkgOS44Nzk4OCA0LjU2MDU1Wk0yOC4xMjAxIDQuNTYwNTVDMzEuMDU4MSA0LjU2MDU1IDMzLjQ0MDIgNi45NDE5IDMzLjQ0MDQgOS44Nzk4OEMzMy40NDA0IDEyLjgxOCAzMS4wNTgzIDE1LjIwMDIgMjguMTIwMSAxNS4yMDAyQzI1LjE4MiAxNS4yMDAyIDIyLjc5OTggMTIuODE4IDIyLjc5OTggOS44Nzk4OEMyMi44IDYuOTQxOTEgMjUuMTgyMSA0LjU2MDU2IDI4LjEyMDEgNC41NjA1NVpNOS44Nzk4OCA2LjA4MDA4QzcuNzgxMzYgNi4wODAxMiA2LjA4MDI4IDcuNzgxNCA2LjA4MDA4IDkuODc5ODhDNi4wODAwOCAxMS45Nzg1IDcuNzgxMjMgMTMuNjgwNiA5Ljg3OTg4IDEzLjY4MDdDMTEuOTc4NiAxMy42ODA3IDEzLjY3OTcgMTEuOTc4NiAxMy42Nzk3IDkuODc5ODhDMTMuNjc5NSA3Ljc4MTM4IDExLjk3ODQgNi4wODAwOCA5Ljg3OTg4IDYuMDgwMDhaTTI4LjEyMDEgNi4wODAwOEMyNi4wMjE2IDYuMDgwMSAyNC4zMjA1IDcuNzgxMzkgMjQuMzIwMyA5Ljg3OTg4QzI0LjMyMDMgMTEuOTc4NiAyNi4wMjE1IDEzLjY4MDYgMjguMTIwMSAxMy42ODA3QzMwLjIxODggMTMuNjgwNyAzMS45MTk5IDExLjk3ODYgMzEuOTE5OSA5Ljg3OTg4QzMxLjkxOTcgNy43ODEzOCAzMC4yMTg3IDYuMDgwMDggMjguMTIwMSA2LjA4MDA4WiIgZmlsbD0iIzJBNDdCRiIvPgo8cGF0aCBkPSJNNDguMDA4NCAxMC45MTJWOC40ODhINTAuNjI0NFYxMC45MTJINTUuMDQwNFYxMy4wMjRINTAuNjI0NFYxMy4xMkM1MC42MjQ0IDE0LjM1MiA1MS4wNTY0IDE1LjQ3MiA1MS45MjA0IDE2LjQ4QzUyLjgwMDQgMTcuNDg4IDU0LjA0ODQgMTguMjE2IDU1LjY2NDQgMTguNjY0TDU0LjQ2NDQgMjAuNzA0QzUzLjI4MDQgMjAuMzY4IDUyLjI1NjQgMTkuODcyIDUxLjM5MjQgMTkuMjE2QzUwLjU0NDQgMTguNTQ0IDQ5Ljg3MjQgMTcuNzQ0IDQ5LjM3NjQgMTYuODE2QzQ4Ljg5NjQgMTcuODU2IDQ4LjIxNjQgMTguNzYgNDcuMzM2NCAxOS41MjhDNDYuNDU2NCAyMC4yOCA0NS40MDA0IDIwLjg0OCA0NC4xNjg0IDIxLjIzMkw0Mi45MjA0IDE5LjE5MkM0NC41MzY0IDE4LjcxMiA0NS43ODQ0IDE3LjkyIDQ2LjY2NDQgMTYuODE2QzQ3LjU2MDQgMTUuNzEyIDQ4LjAwODQgMTQuNDggNDguMDA4NCAxMy4xMlYxMy4wMjRINDMuNTkyNFYxMC45MTJINDguMDA4NFpNNTkuNjk2NCA4LjU4NFYxMy43OTJINjIuNjcyNFYxNS45NzZINTkuNjk2NFYyMS41Mkg1Ny4wNTY0VjguNTg0SDU5LjY5NjRaTTUyLjgwODQgMjEuOTc2QzU1LjAzMjQgMjEuOTc2IDU2Ljc3NjQgMjIuMzI4IDU4LjA0MDQgMjMuMDMyQzU5LjMwNDQgMjMuNzIgNTkuOTM2NCAyNC42ODggNTkuOTM2NCAyNS45MzZDNTkuOTM2NCAyNy4xODQgNTkuMzA0NCAyOC4xNTIgNTguMDQwNCAyOC44NEM1Ni43NzY0IDI5LjU0NCA1NS4wMzI0IDI5Ljg5NiA1Mi44MDg0IDI5Ljg5NkM1MC41ODQ0IDI5Ljg5NiA0OC44MzI0IDI5LjU0NCA0Ny41NTI0IDI4Ljg0QzQ2LjI4ODQgMjguMTUyIDQ1LjY1NjQgMjcuMTg0IDQ1LjY1NjQgMjUuOTM2QzQ1LjY1NjQgMjQuNjg4IDQ2LjI4ODQgMjMuNzIgNDcuNTUyNCAyMy4wMzJDNDguODMyNCAyMi4zMjggNTAuNTg0NCAyMS45NzYgNTIuODA4NCAyMS45NzZaTTUyLjgwODQgMjMuOTkyQzUxLjMzNjQgMjMuOTkyIDUwLjIwODQgMjQuMTYgNDkuNDI0NCAyNC40OTZDNDguNjU2NCAyNC44MTYgNDguMjcyNCAyNS4yOTYgNDguMjcyNCAyNS45MzZDNDguMjcyNCAyNi41NzYgNDguNjU2NCAyNy4wNjQgNDkuNDI0NCAyNy40QzUwLjIwODQgMjcuNzM2IDUxLjMzNjQgMjcuOTA0IDUyLjgwODQgMjcuOTA0QzU0LjI0ODQgMjcuOTA0IDU1LjM2MDQgMjcuNzM2IDU2LjE0NDQgMjcuNEM1Ni45NDQ0IDI3LjA2NCA1Ny4zNDQ0IDI2LjU3NiA1Ny4zNDQ0IDI1LjkzNkM1Ny4zNDQ0IDI1LjMxMiA1Ni45NTI0IDI0LjgzMiA1Ni4xNjg0IDI0LjQ5NkM1NS4zODQ0IDI0LjE2IDU0LjI2NDQgMjMuOTkyIDUyLjgwODQgMjMuOTkyWk03MS4zMTMgMTEuMzkyVjguODI0SDczLjk3N1YxMS4zOTJIODEuMzkzVjEzLjUwNEg2My44OTdWMTEuMzkySDcxLjMxM1pNNzEuMzEzIDI1LjQ4VjIyLjg0QzY5LjQ4OSAyMi42OTYgNjguMDU3IDIyLjI3MiA2Ny4wMTcgMjEuNTY4QzY1Ljk5MyAyMC44NDggNjUuNDgxIDE5LjkwNCA2NS40ODEgMTguNzM2QzY1LjQ4MSAxNy40NCA2Ni4xMTMgMTYuNDMyIDY3LjM3NyAxNS43MTJDNjguNjU3IDE0Ljk3NiA3MC40MDkgMTQuNjA4IDcyLjYzMyAxNC42MDhDNzQuODQxIDE0LjYwOCA3Ni41NzcgMTQuOTc2IDc3Ljg0MSAxNS43MTJDNzkuMTIxIDE2LjQzMiA3OS43NjEgMTcuNDQgNzkuNzYxIDE4LjczNkM3OS43NjEgMTkuODg4IDc5LjI0OSAyMC44MjQgNzguMjI1IDIxLjU0NEM3Ny4yMDEgMjIuMjY0IDc1Ljc4NSAyMi42OTYgNzMuOTc3IDIyLjg0VjI1LjQ4SDgyLjM1M1YyNy42MTZINjMuMDA5VjI1LjQ4SDcxLjMxM1pNNzIuNjMzIDE2LjY0OEM3MS4yMDkgMTYuNjQ4IDcwLjEwNSAxNi44MzIgNjkuMzIxIDE3LjJDNjguNTUzIDE3LjU1MiA2OC4xNjkgMTguMDY0IDY4LjE2OSAxOC43MzZDNjguMTY5IDE5LjQyNCA2OC41NTMgMTkuOTQ0IDY5LjMyMSAyMC4yOTZDNzAuMDg5IDIwLjY0OCA3MS4xOTMgMjAuODI0IDcyLjYzMyAyMC44MjRDNzQuMDU3IDIwLjgyNCA3NS4xNTMgMjAuNjQ4IDc1LjkyMSAyMC4yOTZDNzYuNjg5IDE5LjkyOCA3Ny4wNzMgMTkuNDA4IDc3LjA3MyAxOC43MzZDNzcuMDczIDE4LjA2NCA3Ni42ODkgMTcuNTUyIDc1LjkyMSAxNy4yQzc1LjE1MyAxNi44MzIgNzQuMDU3IDE2LjY0OCA3Mi42MzMgMTYuNjQ4Wk05My44MjU1IDEwLjYyNFYyNC42NjRIODMuNzY5NVYxMC42MjRIOTMuODI1NVpNODYuMzYxNSAxMi43MTJWMjIuNTUySDkxLjIzMzVWMTIuNzEySDg2LjM2MTVaTTk5LjY1NzUgOC41ODRWMTYuODE2SDEwMi44OThWMTlIOTkuNjU3NVYyOS45NDRIOTYuOTkzNVY4LjU4NEg5OS42NTc1Wk0xMTQuMDEgOS44OFYxMS40NjRDMTE0LjAxIDEyLjU2OCAxMTQuMzM4IDEzLjY0IDExNC45OTQgMTQuNjhDMTE1LjY1IDE1LjcyIDExNi41NTQgMTYuNjE2IDExNy43MDYgMTcuMzY4QzExOC44NzQgMTguMTA0IDEyMC4xNzggMTguNiAxMjEuNjE4IDE4Ljg1NkwxMjAuNDY2IDIxLjA0QzExOC42OSAyMC42ODggMTE3LjEwNiAyMC4wMDggMTE1LjcxNCAxOUMxMTQuMzM4IDE3Ljk3NiAxMTMuMzA2IDE2Ljc0NCAxMTIuNjE4IDE1LjMwNEMxMTEuOTE0IDE2LjcyOCAxMTAuODY2IDE3Ljk1MiAxMDkuNDc0IDE4Ljk3NkMxMDguMDk4IDIwIDEwNi41MyAyMC42ODggMTA0Ljc3IDIxLjA0TDEwMy42NDIgMTguODU2QzEwNS4wNjYgMTguNiAxMDYuMzU0IDE4LjA5NiAxMDcuNTA2IDE3LjM0NEMxMDguNjc0IDE2LjU5MiAxMDkuNTg2IDE1LjY5NiAxMTAuMjQyIDE0LjY1NkMxMTAuODk4IDEzLjYxNiAxMTEuMjI2IDEyLjU1MiAxMTEuMjI2IDExLjQ2NFY5Ljg4SDExNC4wMVpNMTIyLjM4NiAyNS4wNDhWMjcuMjA4SDEwMy4wNDJWMjUuMDQ4SDEyMi4zODZaTTE0MC44NDMgOC41MzZWMjkuOTY4SDEzOC4yMjdWMTguNDI0SDEzNC4yNDNWMTYuMzEySDEzOC4yMjdWOC41MzZIMTQwLjg0M1pNMTMzLjg4MyAxMC40MDhWMTIuNTY4SDEyNi42MzVWMTYuMzZIMTMzLjA5MVYxOC40NDhIMTI2LjYzNVYyMi44ODhDMTI4LjQxMSAyMi44NzIgMTI5LjkzMSAyMi44MjQgMTMxLjE5NSAyMi43NDRDMTMyLjQ1OSAyMi42NjQgMTMzLjczMSAyMi41MiAxMzUuMDExIDIyLjMxMkwxMzUuMjc1IDI0LjQyNEMxMzMuODE5IDI0LjY2NCAxMzIuMzcxIDI0LjgyNCAxMzAuOTMxIDI0LjkwNEMxMjkuNTA3IDI0Ljk4NCAxMjcuNzYzIDI1LjAyNCAxMjUuNjk5IDI1LjAyNEgxMjQuMDE5VjEwLjQwOEgxMzMuODgzWk0xNjUuMjYyIDguNTM2VjI5Ljk2OEgxNjIuNTk4VjguNTM2SDE2NS4yNjJaTTE1My44MzggMTAuMDk2QzE1NC45MSAxMC4wOTYgMTU1Ljg2MiAxMC40MDggMTU2LjY5NCAxMS4wMzJDMTU3LjU0MiAxMS42NCAxNTguMTk4IDEyLjUyIDE1OC42NjIgMTMuNjcyQzE1OS4xNDIgMTQuODA4IDE1OS4zODIgMTYuMTM2IDE1OS4zODIgMTcuNjU2QzE1OS4zODIgMTkuMTc2IDE1OS4xNDIgMjAuNTEyIDE1OC42NjIgMjEuNjY0QzE1OC4xOTggMjIuODE2IDE1Ny41NDIgMjMuNzA0IDE1Ni42OTQgMjQuMzI4QzE1NS44NjIgMjQuOTM2IDE1NC45MSAyNS4yNCAxNTMuODM4IDI1LjI0QzE1Mi43NjYgMjUuMjQgMTUxLjgwNiAyNC45MzYgMTUwLjk1OCAyNC4zMjhDMTUwLjEyNiAyMy43MDQgMTQ5LjQ3IDIyLjgxNiAxNDguOTkgMjEuNjY0QzE0OC41MjYgMjAuNTEyIDE0OC4yOTQgMTkuMTc2IDE0OC4yOTQgMTcuNjU2QzE0OC4yOTQgMTYuMTM2IDE0OC41MjYgMTQuODA4IDE0OC45OSAxMy42NzJDMTQ5LjQ3IDEyLjUyIDE1MC4xMjYgMTEuNjQgMTUwLjk1OCAxMS4wMzJDMTUxLjgwNiAxMC40MDggMTUyLjc2NiAxMC4wOTYgMTUzLjgzOCAxMC4wOTZaTTE1My44MzggMTIuNDk2QzE1Mi45NDIgMTIuNDk2IDE1Mi4yMTQgMTIuOTYgMTUxLjY1NCAxMy44ODhDMTUxLjExIDE0LjggMTUwLjgzOCAxNi4wNTYgMTUwLjgzOCAxNy42NTZDMTUwLjgzOCAxOS4yNzIgMTUxLjExIDIwLjU0NCAxNTEuNjU0IDIxLjQ3MkMxNTIuMjE0IDIyLjQgMTUyLjk0MiAyMi44NjQgMTUzLjgzOCAyMi44NjRDMTU0LjczNCAyMi44NjQgMTU1LjQ1NCAyMi40IDE1NS45OTggMjEuNDcyQzE1Ni41NTggMjAuNTQ0IDE1Ni44MzggMTkuMjcyIDE1Ni44MzggMTcuNjU2QzE1Ni44MzggMTYuMDU2IDE1Ni41NTggMTQuOCAxNTUuOTk4IDEzLjg4OEMxNTUuNDU0IDEyLjk2IDE1NC43MzQgMTIuNDk2IDE1My44MzggMTIuNDk2Wk0xNzcuMzExIDkuMDE2QzE3OC44NjMgOS4wMTYgMTgwLjIxNSA5LjE4NCAxODEuMzY3IDkuNTJDMTgyLjUxOSA5Ljg0IDE4My40MDcgMTAuMzEyIDE4NC4wMzEgMTAuOTM2QzE4NC42NTUgMTEuNTQ0IDE4NC45NjcgMTIuMjcyIDE4NC45NjcgMTMuMTJDMTg0Ljk2NyAxMy45NjggMTg0LjY1NSAxNC43MDQgMTg0LjAzMSAxNS4zMjhDMTgzLjQwNyAxNS45MzYgMTgyLjUxOSAxNi40MDggMTgxLjM2NyAxNi43NDRDMTgwLjIxNSAxNy4wNjQgMTc4Ljg2MyAxNy4yMjQgMTc3LjMxMSAxNy4yMjRDMTc1Ljc1OSAxNy4yMjQgMTc0LjQwNyAxNy4wNjQgMTczLjI1NSAxNi43NDRDMTcyLjEwMyAxNi40MDggMTcxLjIxNSAxNS45MzYgMTcwLjU5MSAxNS4zMjhDMTY5Ljk2NyAxNC43MDQgMTY5LjY1NSAxMy45NjggMTY5LjY1NSAxMy4xMkMxNjkuNjU1IDEyLjI3MiAxNjkuOTY3IDExLjU0NCAxNzAuNTkxIDEwLjkzNkMxNzEuMjE1IDEwLjMxMiAxNzIuMTAzIDkuODQgMTczLjI1NSA5LjUyQzE3NC40MDcgOS4xODQgMTc1Ljc1OSA5LjAxNiAxNzcuMzExIDkuMDE2Wk0xNzcuMzExIDExLjA1NkMxNzUuNzI3IDExLjA1NiAxNzQuNTAzIDExLjIzMiAxNzMuNjM5IDExLjU4NEMxNzIuNzkxIDExLjkzNiAxNzIuMzY3IDEyLjQ0OCAxNzIuMzY3IDEzLjEyQzE3Mi4zNjcgMTMuNzkyIDE3Mi43OTkgMTQuMzA0IDE3My42NjMgMTQuNjU2QzE3NC41MjcgMTUuMDA4IDE3NS43NDMgMTUuMTg0IDE3Ny4zMTEgMTUuMTg0QzE3OC44NzkgMTUuMTg0IDE4MC4wODcgMTUuMDA4IDE4MC45MzUgMTQuNjU2QzE4MS43OTkgMTQuMzA0IDE4Mi4yMzEgMTMuNzkyIDE4Mi4yMzEgMTMuMTJDMTgyLjIzMSAxMi40NDggMTgxLjc5OSAxMS45MzYgMTgwLjkzNSAxMS41ODRDMTgwLjA4NyAxMS4yMzIgMTc4Ljg3OSAxMS4wNTYgMTc3LjMxMSAxMS4wNTZaTTE4NC42MzEgMjIuNTA0VjI5LjY4SDE2OS45NDNWMjIuNTA0SDE4NC42MzFaTTE3Mi41MzUgMjQuNTkyVjI3LjU5MkgxODIuMDM5VjI0LjU5MkgxNzIuNTM1Wk0xODYuOTU5IDE4LjY4OFYyMC43NzZIMTY3LjY2M1YxOC42ODhIMTg2Ljk1OVoiIGZpbGw9IndoaXRlIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMTMzMV84OTU0Ij4KPHJlY3Qgd2lkdGg9IjE4NiIgaGVpZ2h0PSIzOCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K" alt="" style="height:24px;background:var(--blue);border-radius:6px;padding:3px 6px" />
+          </div>
+          <div class="tbl-wrap" style="margin:0;padding:0">
+            <table>
+              <thead><tr><th>항목</th><th>산정 기준</th><th>금액</th></tr></thead>
+              <tbody id="docRows"></tbody>
+            </table>
+          </div>
+          <div class="sum"><span class="lb">정산 합계 (예시)</span><span class="vl num" id="docTotal">—</span></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="confirmDocBtn" style="flex:1;justify-content:center">정산 확정</button>
+          <button class="btn btn-ghost" data-toast="확정 후 정산서를 출력해 시공팀에 전달하고, 확정일·담당·전달 상태를 이력으로 남깁니다.">확정 후 정산서 출력</button>
+        </div>
+        <p class="sub" style="margin-top:11px" id="docNote">금액은 확정된 정산 규칙으로 계산하고, 누가 언제 확정·수정했는지 기록합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <details class="memo">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>화면 구성 메모 · 시공정산<span class="tag">기획 메모</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="memo-body">
+      <div><h4>목적</h4><ul><li>견적서를 근거로 현장별 시공비를 산정해 팀별 정산서로 확정·전달</li><li>어느 건이 확정됐고 무엇이 남았는지 확인</li></ul></div>
+      <div><h4>주요 컴포넌트</h4><ul><li>처리 흐름 스테퍼 (견적 원본 → 항목 확인 → 확정 → 전달)</li><li>견적 연동 항목 표 (입력값·처리 기준)</li><li>시공팀 정산서 미리보기 + 팀·현장 선택</li></ul></div>
+      <div><h4>데이터 출처</h4><ul><li>관리시스템 견적서 API (창 규격·수량·철거 항목)</li><li>이음 내부 단가표·장비대 기준 (김종호 대리 취합)</li></ul></div>
+      <div><h4>검수 포인트</h4><ul><li>단창/이중창 단가표와 시공소장 기준 확정 여부</li><li>부가시공·철거 텍스트 항목을 담당자가 확인하는 흐름</li><li>장비대 정산서 별도 양식과 배분 기준</li><li>확정·수정 이력과 전달 상태 기록</li></ul></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7) 제작정산 -->
+<!-- ============================================================ -->
+<section class="page" id="page-manufacturing">
+  <div class="page-head">
+    <div>
+      <h1>제작정산</h1>
+      <p class="desc">업체 매입가와 실제 청구 차이를 비교합니다. 동일 규격·사양·수량의 업체별 원가를 비교하고, 이음 기준 예상액과 제작사 정산서 청구액을 대조합니다.</p>
+    </div>
+    <div class="actions">
+      <span class="owner">담당 <b>이만철 차장</b></span>
+      <span class="chip amber" style="padding:7px 12px;font-size:12.5px">요구사항 수집 예정</span>
+    </div>
+  </div>
+
+  <div class="grid-main">
+    <div class="stack">
+      <div class="card card-pad">
+        <div class="card-head">
+          <div><h2>업체별 매입가 비교</h2><p class="sub">동일 사양 · 예시. 부가세·배송비·가공비 포함 조건을 맞춘 뒤 비교합니다.</p></div>
+          <div class="right"><span class="chip blue">기준 사양: 단창 · 동일 규격</span></div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>제작업체</th><th style="text-align:left">기준 사양</th><th>매입 단가</th><th>기준 대비</th><th style="text-align:left">단가 수준</th></tr></thead>
+            <tbody>
+              <tr><td>제작업체 A</td><td style="text-align:left">단창 · 동일 규격</td><td class="num">120,000원</td><td><span class="st info">기준</span></td><td><div class="bar-mini" style="margin-top:0"><i style="width:93.8%"></i></div></td></tr>
+              <tr><td>제작업체 B</td><td style="text-align:left">단창 · 동일 규격</td><td class="num">128,000원</td><td class="num" style="color:var(--red);font-weight:800">+8,000원</td><td><div class="bar-mini" style="margin-top:0"><i style="width:100%;background:var(--red)"></i></div></td></tr>
+              <tr><td>제작업체 C</td><td style="text-align:left">단창 · 동일 규격</td><td class="num">116,000원</td><td class="num" style="color:var(--green);font-weight:800">−4,000원</td><td><div class="bar-mini" style="margin-top:0"><i style="width:90.6%;background:var(--green)"></i></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sub" style="margin-top:13px">업체·품목별 기준 단가를 선택해 예상 제작원가를 산정합니다. 단가표는 이만철 차장이 취합하는 실제 매입 단가로 교체됩니다.</p>
+      </div>
+
+      <div class="card card-pad">
+        <div class="card-head">
+          <div><h2>차액 품목 검토</h2><p class="sub">차액이 있는 품목부터 수량·단가·추가비를 확인합니다 (예시)</p></div>
+          <div class="right"><span class="st wait">차액 검토 대기</span></div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>차액 사유</th><th>금액</th><th style="text-align:left">확인 방법</th><th>상태</th></tr></thead>
+            <tbody>
+              <tr><td>단가 차이<span class="mini">기준 단가와 청구 단가 상이</span></td><td class="num">+42,000원</td><td style="text-align:left">업체 단가표 대조</td><td><span class="st wait">검토 대기</span></td></tr>
+              <tr><td>수량 차이<span class="mini">발주 수량과 청구 수량 상이</span></td><td class="num">+12,000원</td><td style="text-align:left">발주서·납품 확인</td><td><span class="st wait">검토 대기</span></td></tr>
+              <tr><td>추가 가공비<span class="mini">예상액에 없던 항목</span></td><td class="num">+6,000원</td><td style="text-align:left">포함 조건 확인</td><td><span class="st info">확인 중</span></td></tr>
+              <tr class="total"><td>차액 합계</td><td class="num">+60,000원</td><td style="text-align:left">제작사 정산서와 건별 보관</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card card-pad">
+        <div class="card-head">
+          <div><h2>제작사 정산서 대조</h2><p class="sub">이음 예상액 vs 업체 청구액 · 예시</p></div>
+        </div>
+        <div class="diff-hero">
+          <div class="diff-box"><div class="lb">이음 예상액</div><div class="vl num">1,200,000원</div><div class="src" style="font-size:11.5px;color:var(--faint);margin-top:5px">기준 단가 × 수량</div></div>
+          <div class="diff-op">→</div>
+          <div class="diff-box"><div class="lb">업체 청구액</div><div class="vl num">1,260,000원</div><div class="src" style="font-size:11.5px;color:var(--faint);margin-top:5px">제작사 정산서</div></div>
+          <div class="diff-op">=</div>
+          <div class="diff-box hot"><div class="lb">차액</div><div class="vl num">+60,000원</div><div class="src" style="font-size:11.5px;color:var(--faint);margin-top:5px">청구액 − 예상액</div></div>
+        </div>
+        <p class="sub" style="margin-top:14px">차액 = 제작사 실제 청구액 − 이음 예상액. 제작사 정산서와 이음 내부 검수 기록을 건별로 보관합니다.</p>
+        <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn btn-primary" data-toast="차액 품목 검토를 시작합니다. 실제 구축 시 검토 결과와 처리 기준이 건별로 기록됩니다.">차액 검토 시작</button>
+          <button class="btn btn-ghost" data-toast="제작사 정산서 원본과 이음 검수 기록을 건별로 보관하는 영역입니다.">정산서 원본 보기</button>
+        </div>
+      </div>
+
+      <div class="notice amber">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <div><b>이만철 차장 회신 필요</b> · 업체별 매입 단가표, 실제 제작 정산서, 원가 구성 및 차액 처리 기준이 확정돼야 대조 규칙을 만들 수 있습니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <details class="memo">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>화면 구성 메모 · 제작정산<span class="tag">기획 메모</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="memo-body">
+      <div><h4>목적</h4><ul><li>동일 사양 업체별 매입가를 비교해 예상 제작원가 산정</li><li>이음 예상액과 제작사 청구액의 차액을 품목별로 검토</li></ul></div>
+      <div><h4>주요 컴포넌트</h4><ul><li>업체별 매입가 비교 표 + 단가 수준 바</li><li>정산서 대조 히어로 (예상액 → 청구액 = 차액)</li><li>차액 품목 검토 표 (사유·금액·확인 방법·상태)</li></ul></div>
+      <div><h4>데이터 출처</h4><ul><li>업체별 매입 단가표 (이만철 차장 취합)</li><li>제작사 실제 정산서, 발주·납품 기록</li></ul></div>
+      <div><h4>검수 포인트</h4><ul><li>부가세·배송비·가공비 포함 조건을 맞춘 뒤 비교하는가</li><li>차액 사유별 확인 방법과 처리 기준이 정의됐는가</li><li>정산서 원본과 내부 검수 기록을 건별로 보관하는가</li></ul></div>
+    </div>
+  </details>
+</section>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var PAGES = {home:"통합 홈",marketing:"마케팅 AI",chat:"마케팅 AI 대화","content-chat":"콘텐츠 AI 대화",content:"콘텐츠 검수함",sales:"영업정산",construction:"시공정산",manufacturing:"제작정산"};
+  var toastEl = document.getElementById("toast"), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 3400);
+  }
+
+  /* ---------- page switching ---------- */
+  function goto(page){
+    if(!PAGES[page]) page = "home";
+    document.querySelectorAll(".page").forEach(function(s){ s.classList.toggle("on", s.id === "page-" + page); });
+    document.querySelectorAll("#nav button").forEach(function(b){ b.classList.toggle("active", b.dataset.page === page); });
+    document.getElementById("crumbPage").textContent = PAGES[page];
+    if(location.hash !== "#" + page) history.replaceState(null, "", "#" + page);
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll("#nav button").forEach(function(b){
+    b.addEventListener("click", function(){ goto(b.dataset.page); });
+  });
+  document.querySelectorAll("[data-goto]").forEach(function(el){
+    el.addEventListener("click", function(){ goto(el.dataset.goto); });
+  });
+  document.querySelectorAll("[data-toast]").forEach(function(el){
+    el.addEventListener("click", function(){ toast(el.dataset.toast); });
+  });
+  document.getElementById("bellBtn").addEventListener("click", function(){
+    toast("알림 예시 · 메타 배정률 점검, 공홈 검수 대기, 제작 차액 검토가 오늘 확인할 업무에 올라와 있습니다.");
+  });
+  var start = (location.hash || "").replace("#","");
+  if(PAGES[start]) goto(start);
+
+  /* ---------- period segment (marketing) ---------- */
+  var seg = document.getElementById("periodSeg");
+  seg.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){
+      seg.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      if(b.textContent !== "최근 7일") toast("목업에서는 ‘최근 7일’ 예시 수치만 표시합니다. 실제 구축 시 기간별로 재집계됩니다.");
+    });
+  });
+
+  /* ---------- AI chat ---------- */
+  var chatBody = document.getElementById("chatBody");
+  function scrollChat(){ chatBody.scrollTop = chatBody.scrollHeight; }
+  function addMsg(cls, html){
+    var d = document.createElement("div");
+    d.className = "msg " + cls;
+    d.innerHTML = html;
+    chatBody.appendChild(d);
+    scrollChat();
+    return d;
+  }
+  function evidenceBlock(title, lines){
+    return '<div class="src-line"><button class="link-btn" data-evidence>근거 보기 ↗</button>' +
+      '<span class="from">관리시스템 집계 · 최근 7일 · 예시</span></div>' +
+      '<div class="evidence"><b>' + title + '</b><br>' + lines + '</div>';
+  }
+  var ANSWERS = {
+    campaign: {
+      q: "캠페인별로 비교해줘",
+      a: "메타 캠페인별로 보면 <b>프로모션 소재 유입</b>에서 중복·연락불가 비중이 상대적으로 높게 나타나는지 먼저 확인하는 게 좋습니다. 소재 ID가 DB까지 이어지는 범위에서는 소재별 유효 DB와 배정률을 나란히 비교할 수 있고, UTM이 누락된 유입은 미분류로 따로 표기됩니다." +
+        evidenceBlock("근거 수치 (예시)", "· 메타 유효 DB 68건, 정상 배정 44건 (64.7%)<br>· 중복·연락불가 16건, 기타·확인 중 8건<br>· 비교 기준: 소재 ID 연결 범위, 미분류 별도 표기")
+    },
+    cpl: {
+      q: "CPL이 오른 매체가 어디야?",
+      a: "최근 7일 DB 단가는 <b>파워링크 29,615원</b>이 가장 높고, 메타 27,353원·구글 검색 27,059원·당근 26,897원·브랜드검색 26,667원 순입니다(예시). 다만 단가만으로 판단하면 안 되고, <b>배정률</b>까지 곱한 정상 배정당 비용으로 보면 메타가 가장 비싸집니다." +
+        evidenceBlock("근거 수치 (예시)", "· 매체별 DB 단가: 파워링크 29,615원 / 메타 27,353원 / 구글 27,059원<br>· 배정률: 메타 64.7%로 최저, 브랜드검색 88.9%로 최고<br>· 전환 기준: 유입일, 중복·취소·재배정 제외")
+    },
+    creative: {
+      q: "소재별 성과 비교해줘",
+      a: "소재 ID가 DB까지 이어지는 범위에서는 소재별 <b>유효 DB·DB 단가·배정률</b>을 나란히 비교할 수 있습니다. UTM이 누락된 유입은 미분류로 따로 표기되니, 소재 비교 전에 미분류 비중부터 확인하는 게 좋습니다. 콘텐츠 소재 제작은 <b>콘텐츠 AI 대화</b>에서 명령할 수 있습니다." +
+        evidenceBlock("근거 수치 (예시)", "· 메타 유효 DB 68건, 정상 배정 44건 (64.7%)<br>· 비교 기준: 소재 ID 연결 범위, 미분류 별도 표기")
+    }
+  };
+  document.querySelectorAll("[data-ask]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var item = ANSWERS[b.dataset.ask];
+      addMsg("me", item.q);
+      setTimeout(function(){ addMsg("ai", item.a); }, 350);
+    });
+  });
+  document.getElementById("chatForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var input = document.getElementById("chatText");
+    var q = input.value.trim();
+    if(!q) return;
+    input.value = "";
+    addMsg("me", q.replace(/</g,"&lt;"));
+    if(/블로그|공홈|지점|유튜브|콘텐츠|초안|발행/.test(q)){
+      setTimeout(function(){
+        addMsg("ai", "콘텐츠 제작·자동화 발행 명령은 <b>콘텐츠 AI 대화</b>에서 처리합니다. 이 대화는 광고 성과 분석 전용이라, 배정률·CPL·소재 성과 질문에 근거 수치와 함께 답해요." +
+          '<div class="src-line"><button class="link-btn" data-goto-page="content-chat">콘텐츠 AI 대화로 이동 →</button><span class="from">박주황·이준호 팀장만 접근</span></div>');
+      }, 400);
+      return;
+    }
+    setTimeout(function(){
+      addMsg("ai", "질문을 <b>최근 7일 · 메타</b> 컨텍스트로 확인했습니다. 이 목업에서는 예시 답변만 제공하며, 실제 구축 시 관리시스템·광고 API 집계 수치를 근거로 답변하고 근거가 부족하면 확인에 필요한 항목을 안내합니다." +
+        evidenceBlock("근거 수치 (예시)", "· 메타 유효 DB 68건, 정상 배정 44건 (64.7%)<br>· 전환 기준: 유입일, 중복·취소·재배정 제외"));
+    }, 450);
+  });
+  chatBody.addEventListener("click", function(e){
+    var ev = e.target.closest("[data-evidence]");
+    if(ev){
+      var box = ev.closest(".msg").querySelector(".evidence");
+      if(box){ box.classList.toggle("on"); ev.textContent = box.classList.contains("on") ? "근거 접기 ↙" : "근거 보기 ↗"; }
+      return;
+    }
+    var gp = e.target.closest("[data-goto-page]");
+    if(gp){ goto(gp.dataset.gotoPage); return; }
+    if(e.target.closest("[data-send-review]")) goto("content");
+  });
+
+  /* ---------- content review ---------- */
+  var ITEMS = {
+    daejeon:  {tag:"공홈 · 시공사례", title:"대전 34평 창호교체, 하루 만에 끝낸 원데이 시공", meta:"대전 · 34평 · 이중창 교체 · 원데이 직영 후기", url:"ieumwindow.kr/cases/daejeon-34pyeong (발행 전 미리보기)", text:"겨울마다 창가 외풍과 결로로 고생하던 대전 34평 아파트. 기존 창을 철거하고 이중창으로 교체해 하루 만에 시공을 마쳤고, 시공 후 실내 온도 유지와 소음 차단이 눈에 띄게 좋아졌다는 후기입니다. (예시 원고)", publishable:true},
+    incheon:  {tag:"공홈 · 시공사례", title:"인천 송도 28평, 결로 잡은 이중창 교체 사례", meta:"인천 송도 · 28평 · 이중창 교체", url:"ieumwindow.kr/cases/incheon-songdo-28pyeong (발행 전 미리보기)", text:"북향 거실 창가의 결로와 곰팡이로 고민하던 송도 28평 아파트의 교체 사례입니다. 사진 공개 동의 범위를 확인한 뒤 발행합니다. (예시 원고)", publishable:true},
+    seoul:    {tag:"서울지점 · 시공사례", title:"용산구 창호 교체 전 체크", meta:"서울 용산구 · 지점 사이트 게시 완료", url:"서울지점 사이트 게시 URL 기록됨 (예시)", text:"이미 발행이 완료된 콘텐츠입니다. 공개 URL과 게시 시각이 검수함에 기록되어 있습니다. (예시)", publishable:false, done:true},
+    naver:    {tag:"네이버 블로그 · 정보글", title:"결로·외풍 점검 방법", meta:"공식 블로그 · 원고·이미지 준비 완료", url:"담당자 게시 후 URL 입력으로 완료 처리", text:"네이버 블로그는 공개 글쓰기 API가 종료되어, 원고와 이미지를 준비해 담당자가 게시한 뒤 URL을 입력하면 완료로 처리됩니다. (예시 원고)", publishable:false, manual:true},
+    youtube:  {tag:"유튜브 숏츠 · 영상", title:"창호 교체 전후 30초", meta:"숏츠 · 제목·채널 권한 확인 중", url:"채널 권한 연동 후 업로드 · 공개/예약 상태 확인", text:"완성 영상과 제목, 채널 권한을 확인한 뒤 업로드합니다. 공개 또는 예약 상태를 검수함에서 확인합니다. (예시)", publishable:false},
+    branch2:  {tag:"2호지점 · 시공사례", title:"겨울철 외풍 차단 시공 사례", meta:"2호지점 · 공통 템플릿 적용", url:"지점·콘텐츠 유형 선택 후 게시 API 발행", text:"지점 사이트는 공통 템플릿으로 게시하며, 지점과 콘텐츠 유형을 선택해 발행합니다. (예시 원고)", publishable:true},
+    suwon:    {tag:"공홈 · 시공사례", title:"수원 영통 32평, 단창에서 이중창으로", meta:"수원 영통 · 32평 · 이중창 교체", url:"ieumwindow.kr/cases/suwon-32pyeong (발행 전 미리보기)", text:"대로변 소음 때문에 창을 열지 못하던 수원 영통 32평 아파트. 이중창 교체 후 소음과 단열이 함께 개선됐다는 후기입니다. 금액 공개 범위를 확인한 뒤 발행합니다. (예시 원고)", publishable:true},
+    branch1:  {tag:"1호지점 · 시공사례", title:"베란다 확장부 단열 시공 사례", meta:"1호지점 · 지점 사이트 게시 대상", url:"지점·콘텐츠 유형 선택 후 게시 API 발행", text:"베란다 확장부의 단열과 창호를 함께 시공한 사례입니다. 사진 구성을 확인한 뒤 지점 사이트에 발행합니다. (예시 원고)", publishable:true},
+    branch3:  {tag:"3호지점 · 정보글", title:"노후 아파트 창호 교체 체크리스트", meta:"3호지점 · 공통 템플릿 적용", url:"지점·콘텐츠 유형 선택 후 게시 API 발행", text:"노후 아파트 창호 교체 전 확인할 항목을 정리한 정보글입니다. 공통 템플릿으로 지점 사이트에 발행합니다. (예시 원고)", publishable:true}
+  };
+  var ITEM_CHANNEL = {
+    daejeon:["home","api"], incheon:["home","api"], seoul:["branch","api","서울지점"],
+    naver:["blog","manual"], youtube:["youtube","youtube"],
+    branch2:["branch","api","2호지점"], suwon:["home","api"],
+    branch1:["branch","api","1호지점"], branch3:["branch","api","3호지점"]
+  };
+  Object.keys(ITEM_CHANNEL).forEach(function(k){
+    ITEMS[k].channel = ITEM_CHANNEL[k][0];
+    ITEMS[k].method = ITEM_CHANNEL[k][1];
+    if(ITEM_CHANNEL[k][2]) ITEMS[k].branch = ITEM_CHANNEL[k][2];
+  });
+  ITEMS.youtube.publishable = true;
+  ITEMS.gwangju = {tag:"공홈 · 시공사례", title:"광주 30평 창호교체, 외풍 잡은 이중창 시공", meta:"광주 · 30평 · 이중창 교체", url:"ieumwindow.kr/cases/gwangju-30pyeong (발행 전 미리보기)", text:"겨울 외풍이 심하던 광주 30평 아파트의 이중창 교체 사례입니다. 첫 발행 시 API 응답 오류로 게시가 중단돼, 재시도 시 중복 게시 방지 키를 적용해 다시 발행합니다. (예시 원고)", publishable:true, channel:"home", method:"api", failed:true};
+  var currentItem = "daejeon", published = {}, publishedUrl = {}, manualReady = {};
+  var publishBtn = document.getElementById("publishBtn");
+  var publishBtnText = document.getElementById("publishBtnText");
+
+  function setStep(name, state){
+    var el = document.querySelector('[data-step="' + name + '"]');
+    if(!el) return;
+    el.className = "step " + state;
+    el.querySelector(".sd").textContent = state === "done" ? "✓" : state === "fail" ? "!" : (name === "approve" ? "2" : name === "publish" ? "3" : "4");
+  }
+  var CHANNEL_LABEL = {home:"공홈", branch:"지점사이트", blog:"블로그", youtube:"유튜브"};
+  var METHOD_INFO = {
+    api:{chip:"API 자동 발행", cls:"st info", btn:"검수완료 및 발행",
+      desc:"검수완료 및 발행을 누르면 채널 API로 실제 게시되고, 공개 URL을 확인해 완료 처리합니다. 실패 시 사유를 표시하고 재시도할 수 있습니다.",
+      pubT:"실제 게시 (API)", pubS:"게시 API로 등록 · 중복 게시 방지", urlT:"공개 URL 확인", urlS:"승인본·게시물 ID·URL·시간 기록"},
+    youtube:{chip:"API 자동 업로드", cls:"st info", btn:"검수완료 및 유튜브 업로드",
+      desc:"검수완료 및 업로드를 누르면 채널 권한으로 영상이 올라가고, 공개·예약 상태를 확인해 완료 처리합니다.",
+      pubT:"유튜브 업로드 (API)", pubS:"채널 권한으로 업로드 · 중복 업로드 방지", urlT:"공개 상태 확인", urlS:"영상 ID·공개/예약 상태·URL 기록"},
+    manual:{chip:"반자동 발행", cls:"st manual", btn:"원고 확인 완료 · 게시 후 URL 입력",
+      desc:"네이버 블로그는 공개 글쓰기 API가 종료돼 자동 발행이 되지 않습니다. 원고·이미지를 준비해 담당자가 게시한 뒤 URL을 입력하면 완료 처리됩니다.",
+      pubT:"담당자 게시", pubS:"준비된 원고·이미지로 직접 게시", urlT:"URL 입력 완료", urlS:"공개 URL을 입력해야 완료 처리"}
+  };
+  function renderItem(key){
+    currentItem = key;
+    var it = ITEMS[key];
+    var mi = METHOD_INFO[it.method];
+    var isDone = !!(published[key] || it.done);
+    document.querySelectorAll(".queue-item").forEach(function(q){ q.classList.toggle("sel", q.dataset.item === key); });
+    document.getElementById("pvTag").textContent = it.tag;
+    document.getElementById("pvTitle").textContent = it.title;
+    document.getElementById("pvMeta").textContent = it.meta;
+    document.getElementById("pvText").textContent = it.text;
+    document.getElementById("pvHeadTitle").textContent = CHANNEL_LABEL[it.channel] + " 미리보기";
+    document.getElementById("pvChannelSub").textContent =
+      it.channel === "home" ? "공식 홈페이지 · 시공사례 (예시)" :
+      it.channel === "branch" ? (it.branch || "지점") + " 사이트 · 공통 템플릿 (예시)" :
+      it.channel === "blog" ? "네이버 블로그 · 반자동 발행 (예시)" : "유튜브 숏츠 · 채널 권한 연동 (예시)";
+    document.getElementById("pvUrl").textContent = publishedUrl[key] ? publishedUrl[key] + " · 공개 URL 확인됨 (예시)"
+      : isDone ? it.url.replace(" (발행 전 미리보기)","") + " · 공개 URL 확인됨 (예시)" : it.url;
+    var rowStatus = document.querySelector('.queue-item[data-item="' + key + '"] [data-status]');
+    var pv = document.getElementById("pvStatus");
+    pv.textContent = rowStatus.textContent;
+    pv.className = rowStatus.className;
+    pv.id = "pvStatus";
+
+    var channelSel = document.getElementById("targetChannel");
+    var branchSel = document.getElementById("targetBranch");
+    channelSel.value = it.channel;
+    branchSel.value = it.branch || "서울지점";
+    channelSel.disabled = isDone;
+    branchSel.disabled = isDone || it.channel !== "branch";
+    var chip = document.getElementById("methodChip");
+    chip.textContent = mi.chip;
+    chip.className = mi.cls;
+    chip.id = "methodChip";
+    document.getElementById("methodDesc").textContent = mi.desc;
+    document.getElementById("stepPublishTitle").textContent = mi.pubT;
+    document.getElementById("stepPublishSub").textContent = mi.pubS;
+    document.getElementById("stepUrlTitle").textContent = mi.urlT;
+    document.getElementById("stepUrlSub").textContent = mi.urlS;
+    document.getElementById("manualUrlBox").style.display = (it.method === "manual" && manualReady[key] && !isDone) ? "flex" : "none";
+
+    if(isDone){
+      setStep("approve","done"); setStep("publish","done"); setStep("url","done");
+      publishBtn.disabled = true;
+      publishBtnText.textContent = "발행 완료 · 공개 URL 확인됨";
+      document.getElementById("publishNote").textContent = "승인본·게시물 ID·URL·시간이 기록됐습니다. 수정·비공개는 기존 게시글에 반영됩니다.";
+    } else if(it.failed){
+      setStep("approve","done"); setStep("publish","fail"); setStep("url","todo");
+      publishBtn.disabled = false;
+      publishBtnText.textContent = "발행 재시도 (중복 게시 방지)";
+      document.getElementById("publishNote").textContent = "발행 실패 · API 응답 오류로 게시가 중단됐습니다. 재시도 시 중복 게시 방지 키를 적용해 같은 글이 두 번 올라가지 않습니다.";
+    } else if(it.method === "manual"){
+      setStep("approve", manualReady[key] ? "done" : "doing");
+      setStep("publish", manualReady[key] ? "doing" : "todo");
+      setStep("url","todo");
+      publishBtn.disabled = false;
+      publishBtnText.textContent = manualReady[key] ? "게시 완료 후 아래에 URL 입력" : mi.btn;
+      document.getElementById("publishNote").textContent = manualReady[key]
+        ? "원고·이미지 준비가 완료됐습니다. 블로그에 게시한 뒤 공개 URL을 입력하면 완료 처리됩니다."
+        : "네이버 블로그는 자동 발행이 되지 않습니다. 원고를 확인하면 담당자 게시 단계로 넘어갑니다.";
+    } else {
+      setStep("approve","doing"); setStep("publish","todo"); setStep("url","todo");
+      publishBtn.disabled = false;
+      publishBtnText.textContent = mi.btn;
+      document.getElementById("publishNote").textContent = "검수완료 및 발행을 누르면 발행 중 → 공개 URL 확인 순서로 진행됩니다. 실패 시 실패 상태로 표시하고, 재시도 중 중복 게시를 방지합니다.";
+    }
+  }
+  document.getElementById("queueList").addEventListener("click", function(e){
+    var q = e.target.closest(".queue-item");
+    if(q) renderItem(q.dataset.item);
+  });
+  document.querySelectorAll("#channelSeg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("#channelSeg button").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      var f = b.dataset.filter;
+      document.querySelectorAll(".queue-item").forEach(function(q){
+        q.style.display = (f === "all" || q.dataset.channel === f) ? "" : "none";
+      });
+    });
+  });
+  function refreshReviewCounts(){
+    var n = 0;
+    document.querySelectorAll(".queue-item [data-status]").forEach(function(s){
+      if(s.textContent.trim() === "검수 대기") n++;
+    });
+    document.querySelectorAll("[data-review-count]").forEach(function(el){ el.textContent = n; });
+    document.getElementById("navContentBadge").textContent = n;
+    document.getElementById("homeReviewCount").textContent = n;
+  }
+  function setRowStatus(key, text, cls){
+    var rowStatus = document.querySelector('.queue-item[data-item="' + key + '"] [data-status]');
+    if(rowStatus){ rowStatus.textContent = text; rowStatus.className = cls; }
+    var pv = document.getElementById("pvStatus");
+    pv.textContent = text; pv.className = cls; pv.id = "pvStatus";
+    refreshReviewCounts();
+  }
+  publishBtn.addEventListener("click", function(){
+    var it = ITEMS[currentItem];
+    if(published[currentItem] || it.done) return;
+    if(it.method === "manual"){
+      manualReady[currentItem] = true;
+      setRowStatus(currentItem, "수동 게시 대기", "st manual");
+      renderItem(currentItem);
+      document.getElementById("manualUrlInput").focus();
+      toast("원고·이미지 준비 완료 · 블로그에 게시한 뒤 공개 URL을 입력하면 완료 처리됩니다. (목업)");
+      return;
+    }
+    var key = currentItem;
+    publishBtn.disabled = true;
+    publishBtnText.textContent = it.method === "youtube" ? "업로드 중… 채널 API 호출" : "발행 중… 게시 API 호출";
+    setStep("approve","done"); setStep("publish","doing"); setStep("url","todo");
+    setRowStatus(key, "발행 중", "st info");
+    setTimeout(function(){
+      publishBtnText.textContent = it.method === "youtube" ? "공개 상태 확인 중…" : "공개 URL 확인 중…";
+      setStep("publish","done"); setStep("url","doing");
+      setTimeout(function(){
+        published[key] = true;
+        ITEMS[key].failed = false;
+        setRowStatus(key, "발행 완료", "st done");
+        renderItem(key);
+        toast("발행 완료 · 공개 URL까지 확인했습니다. 승인본·게시물 ID·URL·시간이 기록됩니다. (목업)");
+      }, 800);
+    }, 900);
+  });
+  document.getElementById("manualUrlBtn").addEventListener("click", function(){
+    var input = document.getElementById("manualUrlInput");
+    var url = input.value.trim();
+    if(!url){ toast("게시한 블로그 공개 URL을 먼저 입력해 주세요."); input.focus(); return; }
+    publishedUrl[currentItem] = url;
+    published[currentItem] = true;
+    setRowStatus(currentItem, "발행 완료", "st done");
+    renderItem(currentItem);
+    toast("블로그 게시 완료 · 입력한 공개 URL이 검수함에 기록됐습니다. (목업)");
+  });
+  document.getElementById("targetChannel").addEventListener("change", function(){
+    var it = ITEMS[currentItem];
+    it.channel = this.value;
+    it.method = this.value === "blog" ? "manual" : this.value === "youtube" ? "youtube" : "api";
+    if(this.value === "branch" && !it.branch) it.branch = document.getElementById("targetBranch").value;
+    manualReady[currentItem] = false;
+    renderItem(currentItem);
+    toast("발행 대상 채널을 " + CHANNEL_LABEL[this.value] + "(으)로 변경했습니다. 발행 방식이 함께 바뀝니다. (목업)");
+  });
+  document.getElementById("targetBranch").addEventListener("change", function(){
+    ITEMS[currentItem].branch = this.value;
+    renderItem(currentItem);
+    toast("발행 대상 지점을 " + this.value + "(으)로 변경했습니다. (목업)");
+  });
+  function openItem(key){
+    document.querySelectorAll("#channelSeg button").forEach(function(x){
+      x.classList.toggle("on", x.dataset.filter === "all");
+    });
+    document.querySelectorAll(".queue-item").forEach(function(q){ q.style.display = ""; });
+    goto("content");
+    renderItem(key);
+  }
+  refreshReviewCounts();
+
+  /* ---------- content AI chat (권한 제한) ---------- */
+  var cChatBody = document.getElementById("cChatBody");
+  var draftSeq = {home:0, branch:0, blog:0, youtube:0};
+  var DRAFT_TITLES = {
+    home:["광주 30평 창호교체 시공사례","대전 유성 33평 이중창 교체 사례","세종 29평 결로 개선 시공사례"],
+    branch:["겨울 외풍 차단 시공 사례","단열 창호 교체 시공 사례","노후 아파트 창호 교체 사례"],
+    blog:["창호 교체 비용, 평형별로 확인하는 법","겨울철 결로·외풍 점검 체크리스트","이중창 교체 전 꼭 확인할 5가지"],
+    youtube:["창호 교체 전후 30초 숏츠","원데이 시공 과정 45초 숏츠","결로 잡는 이중창 교체 숏츠"]
+  };
+  var BRANCH_CYCLE = ["서울지점","1호지점","2호지점","3호지점"];
+  function addCMsg(cls, html){
+    var d = document.createElement("div");
+    d.className = "msg " + cls;
+    d.innerHTML = html;
+    cChatBody.appendChild(d);
+    cChatBody.scrollTop = cChatBody.scrollHeight;
+    return d;
+  }
+  function createDraft(channel, command){
+    draftSeq[channel]++;
+    var n = draftSeq[channel];
+    var pool = DRAFT_TITLES[channel];
+    var title = pool[(n - 1) % pool.length] + (n > pool.length ? " (" + n + "차 초안)" : "");
+    var branch = channel === "branch" ? BRANCH_CYCLE[(n - 1) % BRANCH_CYCLE.length] : null;
+    var key = "ai-" + channel + "-" + n;
+    var method = channel === "blog" ? "manual" : channel === "youtube" ? "youtube" : "api";
+    var methodLabel = method === "manual" ? "반자동 (담당자 게시 + URL 입력)" : method === "youtube" ? "API 자동 업로드" : "API 자동 발행";
+    var channelLabel = channel === "blog" ? "네이버 블로그" : CHANNEL_LABEL[channel] + (branch ? " · " + branch : "");
+    ITEMS[key] = {
+      tag: channelLabel + (channel === "youtube" ? " · 영상" : channel === "blog" ? " · 정보글" : " · 시공사례"),
+      title: title,
+      meta: channelLabel + " · AI 자동화 초안",
+      url: channel === "home" ? "ieumwindow.kr/cases/ai-draft-" + n + " (발행 전 미리보기)"
+        : channel === "branch" ? branch + " 사이트 게시 API 발행 예정 (발행 전 미리보기)"
+        : channel === "blog" ? "담당자 게시 후 URL 입력으로 완료 처리"
+        : "채널 권한 연동 후 업로드 · 공개/예약 상태 확인",
+      text: "콘텐츠 AI 대화에서 생성된 자동화 초안입니다. 채널 규격에 맞춰 원고와 이미지 구성을 준비했고, 담당자 검수 후 발행 버튼을 눌러야 실제 채널에 올라갑니다. (예시 원고)",
+      publishable: true, channel: channel, method: method, branch: branch
+    };
+    var btn = document.createElement("button");
+    btn.className = "queue-item";
+    btn.dataset.item = key;
+    btn.dataset.channel = channel;
+    var chipCls = channel === "home" ? "home" : channel === "branch" ? "branch" : channel === "blog" ? "blog" : "youtube";
+    var chipLabel = channel === "branch" ? branch : CHANNEL_LABEL[channel];
+    btn.innerHTML = '<span class="ch ' + chipCls + '">' + chipLabel + '</span>' +
+      '<div><div class="qt">' + title + '<span class="ai-badge">AI 자동화 초안</span></div>' +
+      '<div class="qs">콘텐츠 AI 대화에서 생성 · ' + methodLabel + '</div></div>' +
+      '<div class="qr"><span class="st wait" data-status>검수 대기</span><span class="when">방금 AI 초안</span></div>';
+    var list = document.getElementById("queueList");
+    list.insertBefore(btn, list.firstChild);
+    refreshReviewCounts();
+
+    addCMsg("me", command.replace(/</g, "&lt;"));
+    setTimeout(function(){
+      addCMsg("ai",
+        "<b>" + channelLabel + "</b>용 초안을 만들었고, <b>검수대기 상태로 콘텐츠 검수함에 넣었습니다.</b> 아직 발행된 상태가 아니에요. " +
+        (method === "manual"
+          ? "네이버 블로그는 자동 발행 API가 없어서, 담당자가 검수함에서 원고를 확인한 뒤 게시하고 URL을 입력하면 완료 처리됩니다."
+          : "담당자가 검수함에서 확인하고 ‘검수완료 및 발행’을 눌러야 채널 API로 실제 발행됩니다.") +
+        '<div class="draft-card"><div class="dt">' + title + '<span class="ai-badge">AI 자동화 초안</span></div>' +
+        "대상 채널 <b>" + channelLabel + "</b> · 상태 <b>검수 대기</b> · 발행 방식 <b>" + methodLabel + "</b></div>" +
+        '<div class="src-line"><button class="link-btn" data-open-item="' + key + '">검수함에서 확인하기 →</button>' +
+        '<span class="from">AI 초안 → 검수대기 → 담당자 검수 → 발행</span></div>');
+    }, 450);
+  }
+  document.querySelectorAll("[data-cmd]").forEach(function(b){
+    b.addEventListener("click", function(){ createDraft(b.dataset.cmd, b.dataset.command); });
+  });
+  document.getElementById("cChatForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var input = document.getElementById("cChatText");
+    var q = input.value.trim();
+    if(!q) return;
+    input.value = "";
+    var channel = /유튜브|숏츠|영상/.test(q) ? "youtube"
+      : /지점/.test(q) ? "branch"
+      : /공홈|홈페이지|시공사례/.test(q) ? "home"
+      : /블로그/.test(q) ? "blog" : null;
+    if(channel){ createDraft(channel, q); return; }
+    if(/발행|초안|만들|작성/.test(q)){ createDraft("blog", q); return; }
+    addCMsg("me", q.replace(/</g, "&lt;"));
+    setTimeout(function(){
+      addCMsg("ai", "어느 채널 콘텐츠를 만들까요? <b>공홈·지점사이트·블로그·유튜브</b> 중 하나를 지정해 명령해 주세요. 예: “서울지점 시공사례 자동화 발행해줘”. 만든 초안은 검수대기 상태로 콘텐츠 검수함에 넣습니다.");
+    }, 400);
+  });
+  cChatBody.addEventListener("click", function(e){
+    var oi = e.target.closest("[data-open-item]");
+    if(oi){ openItem(oi.dataset.openItem); return; }
+    var gp = e.target.closest("[data-goto-page]");
+    if(gp) goto(gp.dataset.gotoPage);
+  });
+
+  /* ---------- construction settlement doc ---------- */
+  var DOCS = {
+    a: {meta:"시공팀 A · 대전 34평 창호교체 현장<br>견적서 연동 · 확정 전 미리보기",
+        rows:[["기본 시공비","이중창 · 창 규격/수량 기준","1,450,000원"],["부가시공","견적서 항목 확인 완료","320,000원"],["철거","기존 창 철거 항목","280,000원"],["장비대","별도 정산서로 분리","—"]],
+        total:"2,050,000원"},
+    b: {meta:"시공팀 B · 인천 송도 28평 현장<br>견적서 연동 · 확정 전 미리보기",
+        rows:[["기본 시공비","이중창 · 창 규격/수량 기준","1,180,000원"],["부가시공","견적서 항목 확인 중","210,000원"],["철거","기존 창 철거 항목","230,000원"],["장비대","별도 정산서로 분리","—"]],
+        total:"1,620,000원"},
+    c: {meta:"시공팀 C · 서울 용산 현장<br>견적서 연동 · 확정 전 미리보기",
+        rows:[["기본 시공비","단창/이중창 혼합 기준","980,000원"],["부가시공","견적서 항목 확인 완료","150,000원"],["철거","기존 창 철거 항목","190,000원"],["장비대","별도 정산서로 분리","—"]],
+        total:"1,320,000원"}
+  };
+  function renderDoc(key){
+    var d = DOCS[key];
+    document.getElementById("docMeta").innerHTML = d.meta;
+    document.getElementById("docRows").innerHTML = d.rows.map(function(r){
+      return "<tr><td>" + r[0] + '</td><td style="text-align:left;color:var(--sub)">' + r[1] + '</td><td class="num">' + r[2] + "</td></tr>";
+    }).join("");
+    document.getElementById("docTotal").textContent = d.total;
+    var btn = document.getElementById("confirmDocBtn");
+    btn.disabled = false; btn.textContent = "정산 확정";
+    document.getElementById("docNote").textContent = "금액은 확정된 정산 규칙으로 계산하고, 누가 언제 확정·수정했는지 기록합니다.";
+  }
+  document.getElementById("teamSelect").addEventListener("change", function(){ renderDoc(this.value); });
+  document.getElementById("confirmDocBtn").addEventListener("click", function(){
+    this.disabled = true;
+    this.textContent = "확정 완료 · 전달 대기";
+    document.getElementById("docNote").textContent = "확정 이력이 기록됐습니다. 정산서를 출력해 시공팀에 전달하면 전달 상태가 업데이트됩니다. (목업)";
+    toast("시공팀 정산서가 확정됐습니다. 확정일·담당·전달 상태가 이력으로 남습니다. (목업)");
+  });
+  renderDoc("a");
+})();
+</script>
 <script src="/app.js"></script>
 </body>
 </html>
